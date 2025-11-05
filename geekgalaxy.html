@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeekGalaxy - Sci-Fi & Fantasy Calculators | Docket One</title>
+    <link rel="stylesheet" href="category-template.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🚀</span>
+                    <span class="badge-text">Sci-Fi & Fantasy Universe</span>
+                </div>
+                <h1 class="hero-title">Geek Galaxy</h1>
+                <p class="hero-description">Explore the universe with sci-fi and fantasy calculators. From zombie survival to spaceship fuel, enter the Geek Galaxy.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">11+</div>
+                        <div class="stat-label">Calculators</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToCalculators()">
+                        <span class="btn-icon">🚀</span>
+                        Launch Mission
+                    </button>
+                    <button class="btn btn-secondary">
+                        <span class="btn-icon">📱</span>
+                        Quick Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Calculator</h2>
+                <p class="section-subtitle">Try our most popular calculator in this category</p>
+            </div>
+            <div class="featured-calculator">
+                <div class="featured-content">
+                    <div class="featured-icon">🧟</div>
+                    <h3 class="featured-title">Zombie Apocalypse Survival Calculator</h3>
+                    <p class="featured-description">Calculate your odds of surviving the zombie apocalypse based on location, supplies, skills, and zombie density. Are you prepared for the undead uprising?</p>
+                    <div class="featured-tags">
+                        <span class="tag">Survival</span>
+                        <span class="tag">Popular</span>
+                        <span class="tag">Interactive</span>
+                    </div>
+                    <a href="pages/GeekGalaxy/zombie-apocalypse-survival-calculator.html" class="btn btn-featured">
+                        <span class="btn-icon">🎯</span>
+                        Calculate Survival
+                    </a>
+                </div>
+                <div class="featured-preview">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-input">
+                                <div class="input-label">Survival Skills</div>
+                                <div class="input-field">Advanced Combat + Medical</div>
+                            </div>
+                            <div class="mockup-result">
+                                <div class="result-label">Survival Chance</div>
+                                <div class="result-value">87% - You're Ready!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Grid -->
+    <section id="calculators" class="calculators-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Geek Galaxy Calculators</h2>
+                <p class="section-subtitle">Choose from our comprehensive collection of sci-fi and fantasy calculators</p>
+            </div>
+            <div class="calculators-grid">
+                
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🧟</div>
+                        <div class="card-badge">Popular</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Zombie Apocalypse Survival Calculator</h3>
+                        <p class="card-description">Calculate your odds of surviving the zombie apocalypse based on location, supplies, skills, and zombie density.</p>
+                        <div class="card-tags">
+                            <span class="tag">Survival</span>
+                            <span class="tag">Horror</span>
+                            <span class="tag">Strategy</span>
+                            <span class="tag">Fun</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/zombie-apocalypse-survival-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Calculate Survival</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚔️</div>
+                        <div class="card-badge">Star Wars</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Lightsaber Battery Life Calculator</h3>
+                        <p class="card-description">Determine how long your lightsaber will last in battle based on usage patterns, crystal type, and fighting style.</p>
+                        <div class="card-tags">
+                            <span class="tag">Star Wars</span>
+                            <span class="tag">Energy</span>
+                            <span class="tag">Combat</span>
+                            <span class="tag">Jedi</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/lightsaber-battery-life-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Check Battery</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚀</div>
+                        <div class="card-badge">Space</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Space Travel Time Calculator</h3>
+                        <p class="card-description">Calculate travel times to distant planets and stars using various propulsion methods. Plan your interstellar journey.</p>
+                        <div class="card-tags">
+                            <span class="tag">Space</span>
+                            <span class="tag">Physics</span>
+                            <span class="tag">Travel</span>
+                            <span class="tag">Science</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/space-travel-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Plan Journey</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🤖</div>
+                        <div class="card-badge">AI</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">AI Doomsday Countdown</h3>
+                        <p class="card-description">Estimate when artificial intelligence might reach superintelligence based on current technological progress.</p>
+                        <div class="card-tags">
+                            <span class="tag">AI</span>
+                            <span class="tag">Future</span>
+                            <span class="tag">Technology</span>
+                            <span class="tag">Prediction</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/ai-doomsday-countdown.html" class="btn btn-card">
+                            <span class="btn-text">Start Countdown</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">👽</div>
+                        <div class="card-badge">SETI</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Alien Communication Probability Calculator</h3>
+                        <p class="card-description">Calculate the probability of receiving alien communications based on Drake's equation and cosmic variables.</p>
+                        <div class="card-tags">
+                            <span class="tag">Aliens</span>
+                            <span class="tag">Drake</span>
+                            <span class="tag">SETI</span>
+                            <span class="tag">Probability</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/alien-communication-probability-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Contact Aliens</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🧪</div>
+                        <div class="card-badge">Fantasy</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Potion Brewer Calculator</h3>
+                        <p class="card-description">Mix magical potions with precise ingredient ratios. Calculate brewing times, potency levels, and side effects.</p>
+                        <div class="card-tags">
+                            <span class="tag">Magic</span>
+                            <span class="tag">Fantasy</span>
+                            <span class="tag">Alchemy</span>
+                            <span class="tag">RPG</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/potion-brewer-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Brew Potions</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">⛽</div>
+                        <div class="card-badge">Engineering</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Spaceship Fuel Calculator</h3>
+                        <p class="card-description">Calculate fuel requirements for interstellar travel. Factor in ship mass, distance, and relativistic effects.</p>
+                        <div class="card-tags">
+                            <span class="tag">Engineering</span>
+                            <span class="tag">Physics</span>
+                            <span class="tag">Fuel</span>
+                            <span class="tag">Space</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/spaceship-fuel-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Calculate Fuel</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-badge">Force</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Force Sensitivity Test</h3>
+                        <p class="card-description">Discover your midichlorian count and unlock your true potential in the Force. Determine if you're destined to be a Jedi or Sith.</p>
+                        <div class="card-tags">
+                            <span class="tag">Star Wars</span>
+                            <span class="tag">Force</span>
+                            <span class="tag">Jedi</span>
+                            <span class="tag">Test</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/force-sensitivity-test.html" class="btn btn-card">
+                            <span class="btn-text">Test Sensitivity</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌌</div>
+                        <div class="card-badge">Trek</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Star Trek Warp Speed Converter</h3>
+                        <p class="card-description">Convert between warp factors and actual velocities using Star Trek physics. Calculate travel times across the galaxy.</p>
+                        <div class="card-tags">
+                            <span class="tag">Star Trek</span>
+                            <span class="tag">Warp</span>
+                            <span class="tag">Physics</span>
+                            <span class="tag">Speed</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/star-trek-warp-speed-converter.html" class="btn btn-card">
+                            <span class="btn-text">Engage Warp</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">⏰</div>
+                        <div class="card-badge">Time Travel</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Time Machine Paradox Detector</h3>
+                        <p class="card-description">Analyze potential time travel paradoxes and their consequences. Calculate probability of timeline alterations.</p>
+                        <div class="card-tags">
+                            <span class="tag">Time Travel</span>
+                            <span class="tag">Paradox</span>
+                            <span class="tag">Physics</span>
+                            <span class="tag">Theory</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/time-machine-paradox-detector.html" class="btn btn-card">
+                            <span class="btn-text">Detect Paradoxes</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🛡️</div>
+                        <div class="card-badge">Mandalorian</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mandalorian Beskar Armor Calculator</h3>
+                        <p class="card-description">Calculate your Beskar armor's durability and survival rate against various threats in the galaxy.</p>
+                        <div class="card-tags">
+                            <span class="tag">Mandalorian</span>
+                            <span class="tag">Armor</span>
+                            <span class="tag">Beskar</span>
+                            <span class="tag">Defense</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="pages/GeekGalaxy/mandalorian-beskar-armor-calculator.html" class="btn btn-card">
+                            <span class="btn-text">Test Armor</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--#include file="footer-template.html" -->
+
+    <script src="category-template.js"></script>
+    <script>
+        function scrollToCalculators() {
+            document.getElementById('calculators').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>

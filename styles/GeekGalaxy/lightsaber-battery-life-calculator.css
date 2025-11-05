@@ -1,0 +1,67 @@
+.calculator-page .breadcrumb {
+  margin: var(--space-4) 0;
+  color: var(--color-text-primary);
+}
+
+.hero-section {
+  text-align: center;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.hero-title {
+  color: var(--color-text-primary);
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.hero-subtitle {
+  color: var(--color-text-secondary);
+}
+
+.calculator-section {
+  margin: var(--space-6) 0;
+}
+
+.calculator-placeholder {
+  border: 1px dashed var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.section-title {
+  color: var(--color-text-primary);
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.section-description {
+  color: var(--color-text-secondary);
+}
+
+.faq-section {
+  margin-top: var(--space-6);
+}
+
+.faq-item {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.faq-question {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.faq-answer {
+  color: var(--color-text-secondary);
+}

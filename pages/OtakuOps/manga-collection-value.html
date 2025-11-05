@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manga Collection Value | Otaku Ops</title>
+    <meta name="description" content="Estimate the value of your manga collection by tracking prices, rarity, and condition." />
+    <link rel="stylesheet" href="/styles/OtakuOps/manga-collection-value.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/otakuops.html">Otaku Ops</a></li>
+            <li aria-current="page">Manga Collection Value</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Manga Collection Value</h1>
+            <p>Track estimated value, rarity factors, and condition across your collection.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Manga Collection Value" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Number of volumes</label>
+                        <input type="number" placeholder="e.g., 150" />
+                        <label>Average price per volume ($)</label>
+                        <input type="number" placeholder="e.g., 12" />
+                        <label>Rarity multiplier</label>
+                        <input type="number" placeholder="e.g., 1.2" />
+                        <button class="btn-primary">Estimate</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Estimate</h2>
+                        <p>Estimated value: <strong>—</strong></p>
+                        <p>Rarity-adjusted: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Whether you're buying, selling, or tracking, this tool provides a quick estimate of your manga collection's value based on market averages and rarity adjustments.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>How accurate are estimates?</summary>
+                <p>Estimates are based on inputs; for precise valuations, check recent sales data.</p>
+            </details>
+            <details>
+                <summary>Can I export my inputs?</summary>
+                <p>Future versions will support exporting. For now, take a screenshot.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

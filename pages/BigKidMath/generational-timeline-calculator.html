@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generational Timeline Calculator | Big Kid Math</title>
+    <meta name="description" content="Discover which generation you belong to and explore cultural timelines based on your birth date." />
+    <link rel="stylesheet" href="/styles/BigKidMath/generational-timeline-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/bigkidmath.html">Big Kid Math</a></li>
+            <li aria-current="page">Generational Timeline Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Generational Timeline Calculator</h1>
+            <p>Find your generation and explore notable cultural milestones.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Generational Timeline Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Birth date</label>
+                        <input type="date" />
+                        <button class="btn-primary">Find My Generation</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Result</h2>
+                        <p>Generation: <strong>—</strong></p>
+                        <p>Key milestones: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Generational boundaries are approximate and vary by region. This tool uses commonly referenced ranges to determine your generation.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Which definitions are used?</summary>
+                <p>Ranges are based on widely accepted sources; interpretations vary.</p>
+            </details>
+            <details>
+                <summary>Can I adjust ranges?</summary>
+                <p>Future versions may allow custom ranges; for now, results are standard.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

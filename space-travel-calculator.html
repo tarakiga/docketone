@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Travel Time Calculator | Geek Galaxy</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enhanced Typography Scale & Visual Hierarchy */
+        :root {
+            /* Typography Scale */
+            --text-xs: 0.75rem;      /* 12px */
+            --text-sm: 0.875rem;     /* 14px */
+            --text-base: 1rem;       /* 16px */
+            --text-lg: 1.125rem;     /* 18px */
+            --text-xl: 1.25rem;      /* 20px */
+            --text-2xl: 1.5rem;      /* 24px */
+            --text-3xl: 1.875rem;    /* 30px */
+            --text-4xl: 2.25rem;     /* 36px */
+            --text-5xl: 3rem;        /* 48px */
+            
+            /* Spacing Scale */
+            --space-1: 0.25rem;      /* 4px */
+            --space-2: 0.5rem;       /* 8px */
+            --space-3: 0.75rem;      /* 12px */
+            --space-4: 1rem;         /* 16px */
+            --space-5: 1.25rem;      /* 20px */
+            --space-6: 1.5rem;       /* 24px */
+            --space-8: 2rem;         /* 32px */
+            --space-10: 2.5rem;      /* 40px */
+            --space-12: 3rem;        /* 48px */
+            --space-16: 4rem;        /* 64px */
+            --space-20: 5rem;        /* 80px */
+            
+            /* Visual Hierarchy Colors */
+            --color-primary: #3b82f6;
+            --color-primary-light: rgba(59, 130, 246, 0.1);
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #cbd5e1;
+            --color-text-muted: #94a3b8;
+            --color-text-subtle: #64748b;
+        }
+
+        /* Space Travel Calculator Specific Styles */
+        .space-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .space-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="100" cy="100" r="1" fill="white" opacity="0.8"/><circle cx="300" cy="200" r="1.5" fill="white" opacity="0.6"/><circle cx="500" cy="150" r="1" fill="white" opacity="0.9"/><circle cx="700" cy="300" r="1.2" fill="white" opacity="0.7"/><circle cx="200" cy="400" r="1" fill="white" opacity="0.8"/><circle cx="800" cy="100" r="1.5" fill="white" opacity="0.5"/><circle cx="600" cy="500" r="1" fill="white" opacity="0.9"/><circle cx="400" cy="600" r="1.3" fill="white" opacity="0.6"/><circle cx="900" cy="400" r="1" fill="white" opacity="0.8"/><circle cx="150" cy="700" r="1.2" fill="white" opacity="0.7"/></svg>') repeat;
+            animation: stars 20s linear infinite;
+        }
+        
+        @keyframes stars {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+        
+        .space-container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .mission-control {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: var(--space-8);
+            margin: var(--space-8) 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Enhanced Section Headers */
+        .section-title-space {
+            color: var(--color-primary);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            position: relative;
+        }
+        
+        .section-title-space::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), transparent);
+            margin-left: var(--space-4);
+        }
+        
+        .section-subtitle {
+            color: var(--color-text-muted);
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-8);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        .section-description {
+            color: var(--color-text-secondary);
+            font-size: var(--text-base);
+            line-height: 1.7;
+            margin-bottom: var(--space-6);
+        }
+        
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            margin: var(--space-6) 0;
+        }
+        
+        .destination-card {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: var(--space-6);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-primary);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.25);
+        }
+        
+        .destination-card.selected {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, #1e40af 0%, var(--color-primary) 100%);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+        }
+        
+        .destination-card.calculating {
+            animation: calculating 1s ease-in-out;
+        }
+        
+        @keyframes calculating {
+            0%, 100% { box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 12px 32px rgba(59, 130, 246, 0.6); }
+        }
+        
+        .destination-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        
+        .destination-icon {
+            font-size: var(--text-4xl);
+            line-height: 1;
+        }
+        
+        .destination-name {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            line-height: 1.3;
+        }
+        
+        .destination-distance {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            margin-bottom: var(--space-2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .destination-info {
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        
+        .propulsion-selector {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: var(--space-8);
+            margin: var(--space-8) 0;
+            border: 1px solid #475569;
+        }
+        
+        .propulsion-title {
+            color: var(--color-primary);
+            font-size: var(--text-2xl);
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .propulsion-description {
+            color: var(--color-text-muted);
+            font-size: var(--text-base);
+            margin-bottom: var(--space-6);
+            line-height: 1.6;
+        }
+        
+        .propulsion-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+        
+        .propulsion-option {
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: var(--space-5);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+        }
+        
+        .propulsion-option:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .propulsion-option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+        }
+        
+        .propulsion-option.calculating {
+            animation: calculating 1s ease-in-out;
+        }
+        
+        .propulsion-name {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .propulsion-speed {
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+        
+        .results-panel {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid var(--color-primary);
+            border-radius: 16px;
+            padding: var(--space-8);
+            margin: var(--space-8) 0;
+            position: relative;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .results-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .results-panel.updating {
+            opacity: 0.7;
+            transform: scale(0.98);
+        }
+        
+        .results-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            animation: scan 2s ease-in-out infinite;
+        }
+        
+        @keyframes scan {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .results-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-8);
+        }
+        
+        .results-title {
+            color: var(--color-primary);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+        }
+        
+        .results-subtitle {
+            color: var(--color-text-muted);
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-6);
+            line-height: 1.6;
+        }
+        
+        .journey-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--space-6);
+            margin: var(--space-6) 0;
+        }
+        
+        .stat-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: var(--space-6);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), #06b6d4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        
+        .stat-value {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+            line-height: 1.1;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .stat-value.updating {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+        
+        .stat-value.updated {
+            animation: valueUpdate 0.6s ease;
+        }
+        
+        @keyframes valueUpdate {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .stat-label {
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        
+        .stat-description {
+            color: var(--color-text-subtle);
+            font-size: var(--text-xs);
+            margin-top: var(--space-1);
+            line-height: 1.4;
+        }
+        
+        .transfer-windows {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .window-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .window-table th,
+        .window-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .window-table th {
+            color: #3b82f6;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .window-table td {
+            color: #cbd5e1;
+        }
+        
+        .btn-space {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-space:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .section-title-space {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .breadcrumb {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .hero-subtitle {
+            color: #ffffff;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+    /* Progressive Disclosure Styles */
+        .destination-header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+        
+        .destination-toggle {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--color-text-subtle);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 6px;
+            border: 1px solid transparent;
+        }
+        
+        .destination-toggle:hover {
+            color: var(--color-primary);
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+        }
+        
+        .destination-toggle.active {
+            color: var(--color-primary);
+            background: var(--color-primary-light);
+        }
+        
+        .toggle-icon {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: var(--text-base);
+        }
+        
+        .destination-toggle.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .destination-mode-toggle {
+            display: flex;
+            gap: var(--space-2);
+        }
+        
+        .mode-btn {
+            background: rgba(51, 65, 85, 0.8);
+            border: 1px solid #475569;
+            color: var(--color-text-subtle);
+            padding: var(--space-2) var(--space-4);
+            border-radius: 6px;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mode-btn:hover {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+        }
+        
+        .mode-btn.active {
+            color: var(--color-primary);
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+        }
+        
+        /* Contextual Help & Tooltips */
+        .help-tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--color-text-subtle);
+            margin-left: var(--space-2);
+        }
+        
+        .help-tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--color-text-primary);
+            padding: var(--space-3) var(--space-4);
+            border-radius: 8px;
+            font-size: var(--text-sm);
+            white-space: nowrap;
+            z-index: 1000;
+            border: 1px solid var(--color-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .help-tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--color-primary);
+            z-index: 1001;
+        }
+        
+        .section-hint {
+            color: var(--color-text-subtle);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-4);
+            font-style: italic;
+        }
+        
+        .contextual-help {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+            color: var(--color-text-subtle);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+        }
+        
+        .contextual-help .help-icon {
+            color: var(--color-primary);
+            margin-right: var(--space-2);
+        }
+        
+        .destination-section.hidden {
+            display: none;
+        }
+        
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-6);
+            max-width: 1000px;
+        }
+        
+        .section-hint {
+            color: var(--color-text-muted);
+            font-size: var(--text-base);
+            margin-bottom: var(--space-6);
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        .destination-card.selected {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.25);
+        }
+        
+        .destination-card.selected::before {
+            content: '✓';
+            position: absolute;
+            top: var(--space-3);
+            right: var(--space-3);
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: var(--text-xl);
+            background: rgba(255, 255, 255, 0.1);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Premium Share Component Styles */
+        .share-component {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: none; /* Initially hidden */
+            align-items: center;
+            justify-content: center;
+            animation: shareOverlayFadeIn 0.3s ease-out;
+        }
+        
+        .share-container {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: var(--space-8);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: shareModalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        
+        .share-header {
+            text-align: center;
+            margin-bottom: var(--space-6);
+        }
+        
+        .share-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-3);
+            animation: shareIconPulse 2s infinite;
+        }
+        
+        .share-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .share-subtitle {
+            color: var(--color-text-subtle);
+            font-size: var(--text-base);
+        }
+        
+        .share-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px dashed rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            text-align: center;
+        }
+        
+        .preview-label {
+            color: var(--color-primary);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .preview-content {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .preview-placeholder {
+            color: var(--color-text-subtle);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .preview-icon {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+        
+        #shareCanvas {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .share-actions {
+            text-align: center;
+        }
+        
+        .share-btn {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1d4ed8 100%);
+            border: none;
+            color: white;
+            padding: var(--space-4) var(--space-6);
+            border-radius: 12px;
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+        
+        .share-btn:active {
+            transform: translateY(0);
+        }
+        
+        .share-options {
+            margin-top: var(--space-6);
+            animation: shareOptionsSlideIn 0.3s ease-out;
+        }
+        
+        .share-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-4);
+        }
+        
+        .share-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: var(--space-4);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            text-decoration: none;
+        }
+        
+        .share-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .share-option-icon {
+            font-size: 1.5rem;
+        }
+        
+        .share-option-text {
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+        
+        .share-option.twitter:hover {
+            border-color: #1da1f2;
+            box-shadow: 0 8px 20px rgba(29, 161, 242, 0.3);
+        }
+        
+        .share-option.facebook:hover {
+            border-color: #4267b2;
+            box-shadow: 0 8px 20px rgba(66, 103, 178, 0.3);
+        }
+        
+        .share-option.linkedin:hover {
+            border-color: #0077b5;
+            box-shadow: 0 8px 20px rgba(0, 119, 181, 0.3);
+        }
+        
+        .share-option.reddit:hover {
+            border-color: #ff4500;
+            box-shadow: 0 8px 20px rgba(255, 69, 0, 0.3);
+        }
+        
+        .share-option.email:hover {
+            border-color: #34d399;
+            box-shadow: 0 8px 20px rgba(52, 211, 153, 0.3);
+        }
+        
+        .share-option.download:hover {
+            border-color: #f59e0b;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+        
+        .share-footer {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+        }
+        
+        .close-share {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--color-text-subtle);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+            transition: all 0.3s ease;
+        }
+        
+        .close-share:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .results-actions {
+            text-align: center;
+            margin: var(--space-6) 0;
+        }
+        
+        .share-results-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            color: white;
+            padding: var(--space-3) var(--space-6);
+            border-radius: 12px;
+            font-size: var(--text-base);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .share-results-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Share Component Animations */
+        @keyframes shareOverlayFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes shareModalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        @keyframes shareIconPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes shareOptionsSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design for Share Component */
+        @media (max-width: 768px) {
+            .share-container {
+                padding: var(--space-6);
+                margin: var(--space-4);
+                width: calc(100% - 2rem);
+            }
+            
+            .share-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .share-title {
+                font-size: var(--text-xl);
+            }
+        }
+        
+        </style>
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="space-hero">
+        <div class="container space-container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <a href="geekgalaxy.html">Geek Galaxy</a> / Space Travel Time Calculator
+            </div>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">🚀 Space Travel Time Calculator</h1>
+                    <p class="hero-subtitle">Plan your interstellar journey with scientific precision. Calculate travel times to distant planets and stars using various propulsion methods.</p>
+                </div>
+            </section>
+
+            <!-- Mission Control Panel -->
+            <section class="mission-control">
+                <h2 class="section-title-space">🛸 Mission Planning</h2>
+                <p class="section-subtitle">Configure your space journey parameters</p>
+                <p class="section-description">Select your destination and propulsion system to calculate travel times and plan your interstellar adventure.</p>
+                
+                <!-- Quick Tips -->
+                <div class="contextual-help" style="margin-bottom: var(--space-6);">
+                    <span class="help-icon">⚡</span>
+                    <strong>Quick Tips:</strong> Results update instantly as you make selections. Try different propulsion systems to see how technology affects travel time. Hover over ℹ️ icons for detailed explanations.
+                </div>
+                
+                <div class="form-group">
+                    <div class="destination-header-controls">
+                        <label class="form-label">Select Destination 
+                            <span class="help-tooltip" data-tooltip="Choose from popular destinations or explore all cosmic locations">ℹ️</span>
+                        </label>
+                        <div class="destination-mode-toggle">
+                            <button class="mode-btn active" id="quickStartBtn">🚀 Quick Start</button>
+                            <button class="mode-btn" id="allDestinationsBtn">🌌 All Destinations</button>
+                        </div>
+                    </div>
+                    
+                    <div class="contextual-help">
+                        <span class="help-icon">💡</span>
+                        <strong>Quick Start:</strong> Popular destinations perfect for beginners. <strong>All Destinations:</strong> Complete catalog including distant galaxies and fictional locations.
+                    </div>
+                    
+                    <!-- Quick Start Destinations -->
+                    <div class="destination-section" id="quickStartSection">
+                        <p class="section-hint">Popular destinations to get you started:</p>
+                        <div class="destination-grid quick-start-grid">
+                        <!-- Quick Start: Popular Destinations -->
+                        <div class="destination-card selected" data-destination="moon">
+                            <div class="destination-header">
+                                <span class="destination-icon">🌙</span>
+                                <span class="destination-name">Moon</span>
+                            </div>
+                            <div class="destination-distance">384,400 km (avg)</div>
+                            <div class="destination-info">Earth's natural satellite • Perfect first trip</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="mars">
+                            <div class="destination-header">
+                                <span class="destination-icon">🔴</span>
+                                <span class="destination-name">Mars</span>
+                            </div>
+                            <div class="destination-distance">78 million km (avg)</div>
+                            <div class="destination-info">The Red Planet • Most popular destination</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="jupiter">
+                            <div class="destination-header">
+                                <span class="destination-icon">🪐</span>
+                                <span class="destination-name">Jupiter</span>
+                            </div>
+                            <div class="destination-distance">628 million km (avg)</div>
+                            <div class="destination-info">Gas giant • Amazing views</div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                    <!-- All Destinations -->
+                    <div class="destination-section hidden" id="allDestinationsSection">
+                        <p class="section-hint">Complete list of available destinations:</p>
+                        <div class="destination-grid">
+                        <div class="destination-card" data-destination="mercury">
+                            <div class="destination-header">
+                                <span class="destination-icon">☿️</span>
+                                <span class="destination-name">Mercury</span>
+                            </div>
+                            <div class="destination-distance">77 million km (avg)</div>
+                            <div class="destination-info">Closest planet to the Sun</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="venus">
+                            <div class="destination-header">
+                                <span class="destination-icon">♀️</span>
+                                <span class="destination-name">Venus</span>
+                            </div>
+                            <div class="destination-distance">41 million km (avg)</div>
+                            <div class="destination-info">Hottest planet in our solar system</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="moon">
+                            <div class="destination-header">
+                                <span class="destination-icon">🌙</span>
+                                <span class="destination-name">Moon</span>
+                            </div>
+                            <div class="destination-distance">384,400 km (avg)</div>
+                            <div class="destination-info">Earth's natural satellite</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="mars">
+                            <div class="destination-header">
+                                <span class="destination-icon">🔴</span>
+                                <span class="destination-name">Mars</span>
+                            </div>
+                            <div class="destination-distance">78 million km (avg)</div>
+                            <div class="destination-info">The Red Planet</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="jupiter">
+                            <div class="destination-header">
+                                <span class="destination-icon">🪐</span>
+                                <span class="destination-name">Jupiter</span>
+                            </div>
+                            <div class="destination-distance">628 million km (avg)</div>
+                            <div class="destination-info">Largest planet in our solar system</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="saturn">
+                            <div class="destination-header">
+                                <span class="destination-icon">🪐</span>
+                                <span class="destination-name">Saturn</span>
+                            </div>
+                            <div class="destination-distance">1.2 billion km (avg)</div>
+                            <div class="destination-info">Famous for its beautiful rings</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="uranus">
+                            <div class="destination-header">
+                                <span class="destination-icon">🔵</span>
+                                <span class="destination-name">Uranus</span>
+                            </div>
+                            <div class="destination-distance">2.6 billion km (avg)</div>
+                            <div class="destination-info">Ice giant tilted on its side</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="neptune">
+                            <div class="destination-header">
+                                <span class="destination-icon">🔷</span>
+                                <span class="destination-name">Neptune</span>
+                            </div>
+                            <div class="destination-distance">4.3 billion km (avg)</div>
+                            <div class="destination-info">Windiest planet in our solar system</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="proxima">
+                            <div class="destination-header">
+                                <span class="destination-icon">⭐</span>
+                                <span class="destination-name">Proxima Centauri</span>
+                            </div>
+                            <div class="destination-distance">4.24 light-years</div>
+                            <div class="destination-info">Nearest star to our solar system</div>
+                        </div>
+                        
+                        <div class="destination-card" data-destination="andromeda">
+                            <div class="destination-header">
+                                <span class="destination-icon">🌌</span>
+                                <span class="destination-name">Andromeda Galaxy</span>
+                            </div>
+                            <div class="destination-distance">2.5 million light-years</div>
+                            <div class="destination-info">Nearest major galaxy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="propulsion-selector">
+                    <h3 class="propulsion-title">⚡ Propulsion System 
+                        <span class="help-tooltip" data-tooltip="From current technology to sci-fi warp drives - explore how speed affects your journey">ℹ️</span>
+                    </h3>
+                    <p class="propulsion-description">Choose your preferred method of space travel. Each propulsion system offers different speeds and capabilities.</p>
+                    
+                    <div class="contextual-help">
+                        <span class="help-icon">🚀</span>
+                        <strong>Current Tech:</strong> Real-world vehicles and spacecraft. <strong>Near Future:</strong> Advanced propulsion concepts. <strong>Sci-Fi:</strong> Fictional faster-than-light travel.
+                    </div>
+                    <div class="propulsion-options" id="propulsionOptions">
+                        <div class="propulsion-option selected" data-propulsion="highway">
+                            <div class="destination-icon">🚗</div>
+                            <div class="propulsion-name">Highway Speed</div>
+                            <div class="propulsion-speed">100 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="jet">
+                            <div class="destination-icon">✈️</div>
+                            <div class="propulsion-name">Jet Aircraft</div>
+                            <div class="propulsion-speed">900 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="newshepard">
+                            <div class="destination-icon">🚀</div>
+                            <div class="propulsion-name">Blue Origin New Shepard</div>
+                            <div class="propulsion-speed">3,600 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="dragon">
+                            <div class="destination-icon">🐉</div>
+                            <div class="propulsion-name">SpaceX Dragon</div>
+                            <div class="propulsion-speed">27,600 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="starship">
+                            <div class="destination-icon">🚀</div>
+                            <div class="propulsion-name">SpaceX Starship</div>
+                            <div class="propulsion-speed">28,000 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="chemical">
+                            <div class="destination-icon">🚀</div>
+                            <div class="propulsion-name">Chemical Rocket</div>
+                            <div class="propulsion-speed">40,000 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="ion">
+                            <div class="destination-icon">⚡</div>
+                            <div class="propulsion-name">Ion Drive</div>
+                            <div class="propulsion-speed">200,000 km/h</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="fusion">
+                            <div class="destination-icon">🔥</div>
+                            <div class="propulsion-name">Fusion Ramjet</div>
+                            <div class="propulsion-speed">15% Light Speed</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="lightspeed">
+                            <div class="destination-icon">💫</div>
+                            <div class="propulsion-name">Light Speed</div>
+                            <div class="propulsion-speed">Speed of Light</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="nx01">
+                            <div class="destination-icon">🛸</div>
+                            <div class="propulsion-name">Enterprise NX-01</div>
+                            <div class="propulsion-speed">Warp 5 (125x Light)</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="ncc1701">
+                            <div class="destination-icon">🛸</div>
+                            <div class="propulsion-name">USS Enterprise NCC-1701</div>
+                            <div class="propulsion-speed">Warp 8 (512x Light)</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="enterprised">
+                            <div class="destination-icon">🛸</div>
+                            <div class="propulsion-name">Enterprise-D</div>
+                            <div class="propulsion-speed">Warp 9.6 (1,649x Light)</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="defiant">
+                            <div class="destination-icon">🛸</div>
+                            <div class="propulsion-name">USS Defiant</div>
+                            <div class="propulsion-speed">Warp 9.5 (1,190x Light)</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="voyager">
+                            <div class="destination-icon">🛸</div>
+                            <div class="propulsion-name">USS Voyager</div>
+                            <div class="propulsion-speed">Warp 9.975 (7,912x Light)</div>
+                        </div>
+                        
+                        <div class="propulsion-option" data-propulsion="borg">
+                            <div class="destination-icon">🔲</div>
+                            <div class="propulsion-name">Borg Cube</div>
+                            <div class="propulsion-speed">Transwarp (20,000x Light)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-space" onclick="calculateJourney()">Calculate Journey</button>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel" id="resultsPanel" style="display: none;">
+                <h2 class="section-title-space">🌌 Journey Analysis 
+                    <span class="help-tooltip" data-tooltip="Real-time calculations based on physics and astronomical data">ℹ️</span>
+                </h2>
+                
+                <div class="contextual-help">
+                    <span class="help-icon">📊</span>
+                    Results update instantly as you change selections. <strong>Travel Time:</strong> Based on distance ÷ speed. <strong>Fuel:</strong> Estimated consumption for the journey.
+                </div>
+                
+                <div class="journey-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="travelTime">--</div>
+                        <div class="stat-label">Travel Time</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="averageSpeed">--</div>
+                        <div class="stat-label">Average Speed</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="distance">--</div>
+                        <div class="stat-label">Distance</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="fuelRequired">--</div>
+                        <div class="stat-label">Fuel Required</div>
+                    </div>
+                </div>
+                
+                <!-- Share Results Button -->
+                <div class="results-actions">
+                    <button class="btn-space share-results-btn" onclick="openShareComponent(event)">
+                        <span class="btn-icon">📤</span>
+                        <span class="btn-text">Share Results</span>
+                    </button>
+                </div>
+
+                <div class="transfer-windows" id="transferWindows" style="display: none;">
+                    <h3 class="section-title-space">🚀 Upcoming Hohmann Transfer Windows</h3>
+                    <table class="window-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Month</th>
+                                <th>Optimal Days</th>
+                                <th>Delta-V Required</th>
+                            </tr>
+                        </thead>
+                        <tbody id="windowsTableBody">
+                        </tbody>
+                    </table>
+                    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1rem;">
+                        Hohmann transfers are the most fuel-efficient paths between planets. Windows occur when planetary alignment is optimal.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Premium Share Component -->
+            <section class="share-component" id="shareComponent">
+                <div class="share-container">
+                    <div class="share-header">
+                        <div class="share-icon">📤</div>
+                        <div class="share-title">Share Your Journey</div>
+                        <div class="share-subtitle">Let others see your cosmic travel plans</div>
+                    </div>
+                    
+                    <div class="share-preview" id="sharePreview">
+                        <div class="preview-label">Preview</div>
+                        <div class="preview-content" id="previewContent">
+                            <canvas id="shareCanvas" style="display: none;"></canvas>
+                            <div class="preview-placeholder">
+                                <div class="preview-icon">🖼️</div>
+                                <div>Screenshot will appear here</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="share-actions">
+                        <div class="share-options" id="shareOptions">
+                            <div class="share-grid">
+                                <button class="share-option twitter" onclick="shareToTwitter()">
+                                    <span class="share-option-icon">🐦</span>
+                                    <span class="share-option-text">Twitter</span>
+                                </button>
+                                
+                                <button class="share-option facebook" onclick="shareToFacebook()">
+                                    <span class="share-option-icon">📘</span>
+                                    <span class="share-option-text">Facebook</span>
+                                </button>
+                                
+                                <button class="share-option linkedin" onclick="shareToLinkedIn()">
+                                    <span class="share-option-icon">💼</span>
+                                    <span class="share-option-text">LinkedIn</span>
+                                </button>
+                                
+                                <button class="share-option reddit" onclick="shareToReddit()">
+                                    <span class="share-option-icon">🔴</span>
+                                    <span class="share-option-text">Reddit</span>
+                                </button>
+                                
+                                <button class="share-option email" onclick="shareViaEmail()">
+                                    <span class="share-option-icon">📧</span>
+                                    <span class="share-option-text">Email</span>
+                                </button>
+                                
+                                <button class="share-option download" onclick="downloadImage()">
+                                    <span class="share-option-icon">💾</span>
+                                    <span class="share-option-text">Download</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="share-footer">
+                        <button class="close-share" onclick="closeShareComponent()">
+                            <span>✕</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="mission-control">
+                <h2 class="section-title-space">📡 How It Works</h2>
+                <div style="color: #ffffff; line-height: 1.6;">
+                    <p>Our Space Travel Time Calculator uses real astronomical data and physics principles to estimate travel times across the cosmos. Whether you're planning a weekend trip to the Moon or an epic journey to Andromeda Galaxy, we've got you covered!</p>
+                    
+                    <h3 style="color: #ffffff; margin-top: 2rem; margin-bottom: 1rem;">🎯 Calculation Method</h3>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                        <li><strong>Distance:</strong> Uses average orbital distances for planets and precise measurements for stars and galaxies</li>
+                        <li><strong>Speed:</strong> Ranges from terrestrial vehicles (100 km/h) to fictional warp drives (20,000x light speed)</li>
+                        <li><strong>Time:</strong> Simple physics: Time = Distance ÷ Speed, with smart formatting from minutes to million years</li>
+                        <li><strong>Fuel:</strong> Estimates based on distance and propulsion efficiency (simplified model)</li>
+                    </ul>
+
+                    <h3 style="color: #ffffff; margin-top: 2rem; margin-bottom: 1rem;">🚀 Propulsion Systems</h3>
+                    <p>From highway speeds to Star Trek warp drives, explore how different technologies affect your journey:</p>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                        <li><strong>Current Tech:</strong> Chemical rockets, ion drives, and fusion concepts</li>
+                        <li><strong>Near Future:</strong> SpaceX Starship and advanced propulsion systems</li>
+                        <li><strong>Sci-Fi:</strong> Star Trek warp drives from Enterprise NX-01 to Borg Transwarp</li>
+                    </ul>
+
+                    <h3 style="color: #ffffff; margin-top: 2rem; margin-bottom: 1rem;">🌌 Destinations</h3>
+                    <p>Explore travel times to various cosmic destinations:</p>
+                    <ul style="margin-left: 1.5rem;">
+                        <li><strong>Inner Solar System:</strong> Mercury, Venus, Earth's Moon, Mars</li>
+                        <li><strong>Outer Solar System:</strong> Jupiter, Saturn, Uranus, Neptune</li>
+                        <li><strong>Interstellar:</strong> Proxima Centauri (nearest star system)</li>
+                        <li><strong>Intergalactic:</strong> Andromeda Galaxy (nearest major galaxy)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="mission-control">
+                <h2 class="section-title-space">❓ Frequently Asked Questions</h2>
+                <div style="color: #ffffff;">
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: Are these calculations scientifically accurate?</h3>
+                        <p>A: The basic physics (distance ÷ speed = time) is accurate, but this is a simplified model. Real space travel involves orbital mechanics, gravitational assists, fuel limitations, and relativistic effects at high speeds. For warp drives, we use theoretical speed multipliers from Star Trek canon.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: Why does it take so long to reach other stars?</h3>
+                        <p>A: Space is incredibly vast! Even our nearest star, Proxima Centauri, is 4.24 light-years away. At highway speed, it would take over 480,000 years to get there. This is why theoretical faster-than-light travel (like warp drives) is so important for interstellar exploration.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: What are Hohmann Transfer Windows?</h3>
+                        <p>A: These are the most fuel-efficient paths between planets, occurring when planetary alignment is optimal. The calculator shows upcoming windows for planetary destinations, helping you plan the most economical space missions.</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: How do warp drives work in Star Trek?</h3>
+                        <p>A: In Star Trek, warp drives create a subspace bubble that allows faster-than-light travel. Warp factors are exponential: Warp 1 = light speed, Warp 5 ≈ 125x light speed, Warp 9.975 ≈ 7,912x light speed. Transwarp (used by the Borg) can reach 20,000x light speed!</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: Can I really travel to Andromeda Galaxy?</h3>
+                        <p>A: With current technology? Not in a human lifetime! Andromeda is 2.5 million light-years away. Even with our fastest theoretical warp drive (Borg Transwarp), it would still take about 125 years. But hey, that's better than the 28 billion years it would take at highway speed! 🚗➡️🌌</p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Q: What about fuel requirements?</h3>
+                        <p>A: Our fuel calculations are simplified estimates based on distance and propulsion efficiency. Real space missions require complex calculations considering payload mass, gravitational fields, and mission duration. Advanced propulsion systems like fusion ramjets and warp drives would require exotic matter or antimatter fuel sources.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="shared-components.js"></script>
+    <script>
+        // Space Travel Calculator Logic
+        const destinations = {
+            mercury: { name: 'Mercury', distance: 77000000, unit: 'km', type: 'planet' },
+            venus: { name: 'Venus', distance: 41000000, unit: 'km', type: 'planet' },
+            moon: { name: 'Moon', distance: 384400, unit: 'km', type: 'satellite' },
+            mars: { name: 'Mars', distance: 78000000, unit: 'km', type: 'planet' },
+            jupiter: { name: 'Jupiter', distance: 628000000, unit: 'km', type: 'planet' },
+            saturn: { name: 'Saturn', distance: 1200000000, unit: 'km', type: 'planet' },
+            uranus: { name: 'Uranus', distance: 2600000000, unit: 'km', type: 'planet' },
+            neptune: { name: 'Neptune', distance: 4300000000, unit: 'km', type: 'planet' },
+            proxima: { name: 'Proxima Centauri', distance: 4.24, unit: 'ly', type: 'star' },
+            andromeda: { name: 'Andromeda Galaxy', distance: 2500000, unit: 'ly', type: 'galaxy' }
+        };
+
+        const propulsionSystems = {
+            highway: { name: 'Highway Speed', speed: 100, unit: 'km/h', efficiency: 0.1 },
+            jet: { name: 'Jet Aircraft', speed: 900, unit: 'km/h', efficiency: 0.2 },
+            newshepard: { name: 'Blue Origin New Shepard', speed: 3600, unit: 'km/h', efficiency: 0.3 },
+            dragon: { name: 'SpaceX Dragon', speed: 27600, unit: 'km/h', efficiency: 0.4 },
+            starship: { name: 'SpaceX Starship', speed: 28000, unit: 'km/h', efficiency: 0.4 },
+            chemical: { name: 'Chemical Rocket', speed: 40000, unit: 'km/h', efficiency: 0.3 },
+            ion: { name: 'Ion Drive', speed: 200000, unit: 'km/h', efficiency: 0.8 },
+            fusion: { name: 'Fusion Ramjet', speed: 44958867700, unit: 'km/h', efficiency: 0.9 }, // 15% light speed
+            lightspeed: { name: 'Light Speed', speed: 1079252848800, unit: 'km/h', efficiency: 1.0 }, // Speed of light
+            nx01: { name: 'Enterprise NX-01', speed: 134906606100000, unit: 'km/h', efficiency: 1.0 }, // Warp 5 (125x light)
+            ncc1701: { name: 'USS Enterprise NCC-1701', speed: 552617458636800, unit: 'km/h', efficiency: 1.0 }, // Warp 8 (512x light)
+            enterprised: { name: 'Enterprise-D', speed: 1780650199795200, unit: 'km/h', efficiency: 1.0 }, // Warp 9.6 (1,649x light)
+            defiant: { name: 'USS Defiant', speed: 1284290889952000, unit: 'km/h', efficiency: 1.0 }, // Warp 9.5 (1,190x light)
+            voyager: { name: 'USS Voyager', speed: 8538841194470400, unit: 'km/h', efficiency: 1.0 }, // Warp 9.975 (7,912x light)
+            borg: { name: 'Borg Cube', speed: 21585056976000000, unit: 'km/h', efficiency: 1.0 } // Transwarp (20,000x light)
+        };
+
+        let selectedDestination = 'mars';
+        let selectedPropulsion = 'highway';
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Progressive disclosure toggle
+            const quickStartBtn = document.getElementById('quickStartBtn');
+            const allDestinationsBtn = document.getElementById('allDestinationsBtn');
+            const quickStartSection = document.getElementById('quickStartSection');
+            const allDestinationsSection = document.getElementById('allDestinationsSection');
+            
+            if (quickStartBtn && allDestinationsBtn) {
+                quickStartBtn.addEventListener('click', function() {
+                    // Show quick start section
+                    quickStartSection.classList.remove('hidden');
+                    allDestinationsSection.classList.add('hidden');
+                    quickStartBtn.classList.add('active');
+                    allDestinationsBtn.classList.remove('active');
+                });
+                
+                allDestinationsBtn.addEventListener('click', function() {
+                    // Show all destinations section
+                    allDestinationsSection.classList.remove('hidden');
+                    quickStartSection.classList.add('hidden');
+                    allDestinationsBtn.classList.add('active');
+                    quickStartBtn.classList.remove('active');
+                });
+            }
+
+            // Destination selection (works for both sections)
+            document.querySelectorAll('.destination-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.destination-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedDestination = this.dataset.destination;
+                    
+                    // Add calculating animation
+                    this.classList.add('calculating');
+                    setTimeout(() => {
+                        this.classList.remove('calculating');
+                    }, 1000);
+                    
+                    // Instant feedback: Calculate immediately when destination changes
+                    calculateJourney();
+                    
+                    // Add visual feedback animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Propulsion selection
+            document.querySelectorAll('.propulsion-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.propulsion-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPropulsion = this.dataset.propulsion;
+                    
+                    // Add calculating animation
+                    this.classList.add('calculating');
+                    setTimeout(() => {
+                        this.classList.remove('calculating');
+                    }, 1000);
+                    
+                    // Instant feedback: Calculate immediately when propulsion changes
+                    calculateJourney();
+                    
+                    // Add visual feedback animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Set default selections
+            selectedDestination = 'moon'; // Moon is pre-selected in Quick Start
+            selectedPropulsion = 'chemical'; // Default propulsion
+            
+            // Calculate initial journey with defaults for instant feedback
+            calculateJourney();
+        }
+
+        function calculateJourney() {
+            const destination = destinations[selectedDestination];
+            const propulsion = propulsionSystems[selectedPropulsion];
+
+            let distanceKm;
+            if (destination.unit === 'ly') {
+                distanceKm = destination.distance * 9.461e12; // Convert light years to km
+            } else {
+                distanceKm = destination.distance;
+            }
+
+            // Calculate travel time (propulsion speed is now in km/h)
+            const speedKmPerHour = propulsion.speed;
+            const timeHours = distanceKm / speedKmPerHour;
+            
+            // Calculate fuel requirements (simplified)
+            const fuelTons = (distanceKm / 1000000) * (1 / propulsion.efficiency);
+
+            // Display results
+            displayResults(timeHours, speedKmPerHour, distanceKm, fuelTons, destination, propulsion);
+            
+            // Show transfer windows for planets
+            if (destination.type === 'planet' && selectedDestination !== 'moon') {
+                showTransferWindows(selectedDestination);
+            }
+        }
+
+        function displayResults(timeHours, speedKmPerHour, distanceKm, fuelTons, destination, propulsion) {
+            const resultsPanel = document.getElementById('resultsPanel');
+            
+            // Add updating state for smooth transition
+            resultsPanel.classList.add('updating');
+            
+            // Add updating state to all stat values
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(value => value.classList.add('updating'));
+            
+            setTimeout(() => {
+                // Format time
+                const timeFormatted = formatTime(timeHours);
+                
+                // Format speed
+                const speedFormatted = formatSpeed(speedKmPerHour);
+                
+                // Format distance
+                const distanceFormatted = formatDistance(distanceKm);
+                
+                // Format fuel
+                const fuelFormatted = formatFuel(fuelTons);
+
+                // Update display
+                document.getElementById('travelTime').textContent = timeFormatted;
+                document.getElementById('averageSpeed').textContent = speedFormatted;
+                document.getElementById('distance').textContent = distanceFormatted;
+                document.getElementById('fuelRequired').textContent = fuelFormatted;
+
+                // Show results panel with smooth transition
+                resultsPanel.style.display = 'block';
+                resultsPanel.classList.add('visible');
+                resultsPanel.classList.remove('updating');
+                
+                // Add updated animation to stat values
+                statValues.forEach(value => {
+                    value.classList.remove('updating');
+                    value.classList.add('updated');
+                    setTimeout(() => value.classList.remove('updated'), 600);
+                });
+                
+                // Smooth scroll only on first calculation or if not visible
+                if (!resultsPanel.classList.contains('visible') || resultsPanel.offsetTop > window.scrollY + window.innerHeight) {
+                    resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 150); // Small delay for smooth transition
+        }
+
+        function formatTime(hours) {
+            if (hours < 1) return `${Math.round(hours * 60)} minutes`;
+            if (hours < 24) return `${Math.round(hours)} hours`;
+            if (hours < 8760) return `${Math.round(hours / 24)} days`;
+            if (hours < 87600000) return `${Math.round(hours / 8760)} years`;
+            if (hours < 87600000000) return `${Math.round(hours / 87600000)} millennia`;
+            return `${Math.round(hours / 876000000000)} million years`;
+        }
+
+        function formatSpeed(kmPerHour) {
+            if (kmPerHour < 1) return `${Math.round(kmPerHour * 1000)} m/h`;
+            if (kmPerHour < 1000) return `${Math.round(kmPerHour)} km/h`;
+            if (kmPerHour < 1000000) return `${Math.round(kmPerHour / 1000)} thousand km/h`;
+            if (kmPerHour < 1000000000) return `${Math.round(kmPerHour / 1000000)} million km/h`;
+            if (kmPerHour < 1079252848800) return `${Math.round(kmPerHour / 1000000000)} billion km/h`;
+            const lightSpeedMultiplier = kmPerHour / 1079252848800;
+            if (lightSpeedMultiplier < 1000) return `${Math.round(lightSpeedMultiplier * 10) / 10}x Light Speed`;
+            return `${Math.round(lightSpeedMultiplier)}x Light Speed`;
+        }
+
+        function formatDistance(km) {
+            if (km < 1000) return `${Math.round(km)} km`;
+            if (km < 1000000) return `${Math.round(km / 1000)} thousand km`;
+            if (km < 1000000000) return `${Math.round(km / 1000000)} million km`;
+            if (km < 1000000000000) return `${Math.round(km / 1000000000)} billion km`;
+            return `${Math.round(km / 9.461e12)} light-years`;
+        }
+
+        function formatFuel(tons) {
+            if (tons < 1) return `${Math.round(tons * 1000)} kg`;
+            if (tons < 1000) return `${Math.round(tons)} tons`;
+            if (tons < 1000000) return `${Math.round(tons / 1000)} thousand tons`;
+            return `${Math.round(tons / 1000000)} million tons`;
+        }
+
+        function showTransferWindows(destination) {
+            const windows = generateTransferWindows(destination);
+            const tbody = document.getElementById('windowsTableBody');
+            tbody.innerHTML = '';
+
+            windows.forEach(window => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${window.year}</td>
+                    <td>${window.month}</td>
+                    <td>${window.days} days</td>
+                    <td>${window.deltaV} km/s</td>
+                `;
+            });
+
+            document.getElementById('transferWindows').style.display = 'block';
+        }
+
+        function generateTransferWindows(destination) {
+            const currentYear = new Date().getFullYear();
+            const windows = [];
+
+            // Simplified transfer window calculation
+            const intervals = {
+                mars: 26, // months
+                jupiter: 13, // months  
+                saturn: 12.4 // months
+            };
+
+            const interval = intervals[destination] || 26;
+            
+            for (let i = 0; i < 3; i++) {
+                const monthsFromNow = interval * i + (interval - (new Date().getMonth() % interval));
+                const date = new Date();
+                date.setMonth(date.getMonth() + monthsFromNow);
+                
+                windows.push({
+                    year: date.getFullYear(),
+                    month: date.toLocaleString('default', { month: 'long' }),
+                    days: Math.round(20 + Math.random() * 20),
+                    deltaV: (3.5 + Math.random() * 2).toFixed(1)
+                });
+            }
+
+            return windows;
+        }
+
+        // Premium Share Component Functions
+        let capturedImageData = null;
+
+        async function openShareComponent(event) {
+            // Prevent event bubbling to avoid immediate closure
+            if (event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            
+            console.log('openShareComponent called');
+            
+            const shareComponent = document.getElementById('shareComponent');
+            console.log('shareComponent element:', shareComponent);
+            
+            if (!shareComponent) {
+                console.error('Share component not found!');
+                return;
+            }
+            
+            // Move the modal to the very end of body to escape any container constraints
+            document.body.appendChild(shareComponent);
+            console.log('Modal moved to end of body');
+            
+            // Apply clean, elegant modal styles
+            shareComponent.style.cssText = `
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                background: rgba(0, 0, 0, 0.8) !important;
+                backdrop-filter: blur(10px) !important;
+                z-index: 2147483647 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                transform: none !important;
+            `;
+            
+            // Style the container with elegant design
+            const shareContainer = shareComponent.querySelector('.share-container');
+            if (shareContainer) {
+                shareContainer.style.cssText = `
+                    background: rgba(15, 23, 42, 0.95) !important;
+                    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+                    border-radius: 16px !important;
+                    padding: 2rem !important;
+                    max-width: 600px !important;
+                    width: 90% !important;
+                    max-height: 90vh !important;
+                    overflow-y: auto !important;
+                    position: relative !important;
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+                    animation: shareModalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+                `;
+                
+                // Reset all child elements to normal styling
+                const allChildren = shareContainer.querySelectorAll('*');
+                allChildren.forEach((child) => {
+                    // Remove any debugging styles
+                    child.style.background = '';
+                    child.style.border = '';
+                    child.style.margin = '';
+                    child.style.padding = '';
+                    child.style.color = '';
+                });
+                console.log(`Share container styled with elegant design. Child elements: ${allChildren.length}`);
+            } else {
+                console.error('Share container not found!');
+            }
+            
+            console.log('Modal should now be visible. Current computed style:', window.getComputedStyle(shareComponent).display);
+            console.log('Modal position:', shareComponent.getBoundingClientRect());
+            console.log('Modal z-index:', window.getComputedStyle(shareComponent).zIndex);
+            
+            // Check if modal is still visible after a short delay
+            setTimeout(() => {
+                const stillVisible = window.getComputedStyle(shareComponent).display;
+                const stillInDOM = document.body.contains(shareComponent);
+                console.log('Modal check after 1 second:');
+                console.log('- Still has display:', stillVisible);
+                console.log('- Still in DOM:', stillInDOM);
+                console.log('- Current visibility:', window.getComputedStyle(shareComponent).visibility);
+                console.log('- Current opacity:', window.getComputedStyle(shareComponent).opacity);
+                
+                if (stillVisible === 'flex' && stillInDOM) {
+                    console.log('🚨 MODAL SHOULD BE VISIBLE BUT ISN\'T - POSSIBLE BROWSER BUG');
+                    // Force a repaint
+                    shareComponent.style.display = 'none';
+                    shareComponent.offsetHeight; // Force reflow
+                    shareComponent.style.display = 'flex';
+                    console.log('Forced repaint completed');
+                }
+            }, 1000);
+            
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            
+            // Automatically capture and display results
+            try {
+                await captureResultsAutomatically();
+            } catch (error) {
+                console.error('Error in captureResultsAutomatically:', error);
+            }
+        }
+
+        function closeShareComponent() {
+            const shareComponent = document.getElementById('shareComponent');
+            shareComponent.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Reset the component state
+            const shareOptions = document.getElementById('shareOptions');
+            const previewContent = document.getElementById('previewContent');
+            const shareCanvas = document.getElementById('shareCanvas');
+            
+            shareOptions.style.display = 'none';
+            shareCanvas.style.display = 'none';
+            previewContent.querySelector('.preview-placeholder').style.display = 'flex';
+            capturedImageData = null;
+        }
+
+        async function captureResultsAutomatically() {
+            console.log('captureResultsAutomatically called');
+            
+            try {
+                // Check if we have calculated results
+                if (!selectedDestination || !selectedPropulsion) {
+                    console.log('No journey calculated yet');
+                    // Show error message in the preview area
+                    const previewContent = document.getElementById('previewContent');
+                    const placeholder = previewContent.querySelector('.preview-placeholder');
+                    placeholder.innerHTML = `
+                        <div class="placeholder-icon">⚠️</div>
+                        <p>Please calculate a journey first to share results!</p>
+                    `;
+                    return;
+                }
+
+                // Show loading state in preview
+                const previewContent = document.getElementById('previewContent');
+                const placeholder = previewContent.querySelector('.preview-placeholder');
+                placeholder.innerHTML = `
+                    <div class="placeholder-icon">⏳</div>
+                    <p>Generating custom journey card...</p>
+                `;
+
+                // Get current journey data
+                const destination = destinations[selectedDestination];
+                const propulsion = propulsionSystems[selectedPropulsion];
+                
+                // Get current calculated values from the display
+                const travelTime = document.getElementById('travelTime')?.textContent || 'N/A';
+                const averageSpeed = document.getElementById('averageSpeed')?.textContent || 'N/A';
+                const distance = document.getElementById('distance')?.textContent || 'N/A';
+                const fuelRequired = document.getElementById('fuelRequired')?.textContent || 'N/A';
+
+                // Create custom journey card image
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 800;
+                const ctx = canvas.getContext('2d');
+
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                gradient.addColorStop(0, '#0f172a');
+                gradient.addColorStop(0.5, '#1e293b');
+                gradient.addColorStop(1, '#0f172a');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Add stars background
+                ctx.fillStyle = '#ffffff';
+                for (let i = 0; i < 100; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const size = Math.random() * 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Add subtle glow effect
+                const glowGradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, canvas.width/2);
+                glowGradient.addColorStop(0, 'rgba(59, 130, 246, 0.1)');
+                glowGradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+                ctx.fillStyle = glowGradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Set text properties
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#ffffff';
+
+                // Title
+                ctx.font = 'bold 48px Inter, Arial, sans-serif';
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText('🚀 SPACE JOURNEY ANALYSIS', canvas.width/2, 80);
+
+                // Subtitle
+                ctx.font = '24px Inter, Arial, sans-serif';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText('Powered by docket.one Space Travel Calculator', canvas.width/2, 120);
+
+                // Journey route
+                ctx.font = 'bold 36px Inter, Arial, sans-serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(`Earth → ${destination.name}`, canvas.width/2, 200);
+
+                // Propulsion system
+                ctx.font = '28px Inter, Arial, sans-serif';
+                ctx.fillStyle = '#10b981';
+                ctx.fillText(`Using: ${propulsion.name}`, canvas.width/2, 240);
+
+                // Create info cards layout
+                const cardWidth = 280;
+                const cardHeight = 120;
+                const cardSpacing = 40;
+                const startX = (canvas.width - (cardWidth * 2 + cardSpacing)) / 2;
+                const startY = 300;
+
+                // Card background style
+                const drawCard = (x, y, title, value, icon) => {
+                    // Card background with rounded corners (fallback for older browsers)
+                    ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+                    if (ctx.roundRect) {
+                        ctx.beginPath();
+                        ctx.roundRect(x, y, cardWidth, cardHeight, 15);
+                        ctx.fill();
+                    } else {
+                        // Fallback for browsers without roundRect
+                        ctx.fillRect(x, y, cardWidth, cardHeight);
+                    }
+
+                    // Card border
+                    ctx.strokeStyle = 'rgba(59, 130, 246, 0.3)';
+                    ctx.lineWidth = 2;
+                    if (ctx.roundRect) {
+                        ctx.beginPath();
+                        ctx.roundRect(x, y, cardWidth, cardHeight, 15);
+                        ctx.stroke();
+                    } else {
+                        ctx.strokeRect(x, y, cardWidth, cardHeight);
+                    }
+
+                    // Icon
+                    ctx.font = '32px Arial';
+                    ctx.fillStyle = '#3b82f6';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(icon, x + cardWidth/2, y + 40);
+
+                    // Title
+                    ctx.font = 'bold 18px Inter, Arial, sans-serif';
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.fillText(title, x + cardWidth/2, y + 65);
+
+                    // Value
+                    ctx.font = 'bold 24px Inter, Arial, sans-serif';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(value, x + cardWidth/2, y + 95);
+                };
+
+                // Draw info cards
+                drawCard(startX, startY, 'TRAVEL TIME', travelTime, '⏱️');
+                drawCard(startX + cardWidth + cardSpacing, startY, 'DISTANCE', distance, '📏');
+                drawCard(startX, startY + cardHeight + 30, 'AVERAGE SPEED', averageSpeed, '🚀');
+                drawCard(startX + cardWidth + cardSpacing, startY + cardHeight + 30, 'FUEL REQUIRED', fuelRequired, '⛽');
+
+                // Journey type indicator
+                let journeyType = '';
+                let journeyColor = '#10b981';
+                if (destination.type === 'satellite') {
+                    journeyType = 'LUNAR MISSION';
+                    journeyColor = '#f59e0b';
+                } else if (destination.type === 'planet') {
+                    journeyType = 'PLANETARY MISSION';
+                    journeyColor = '#ef4444';
+                } else if (destination.type === 'star') {
+                    journeyType = 'INTERSTELLAR MISSION';
+                    journeyColor = '#8b5cf6';
+                } else if (destination.type === 'galaxy') {
+                    journeyType = 'INTERGALACTIC MISSION';
+                    journeyColor = '#ec4899';
+                }
+
+                ctx.font = 'bold 20px Inter, Arial, sans-serif';
+                ctx.fillStyle = journeyColor;
+                ctx.fillText(journeyType, canvas.width/2, 650);
+
+                // Footer
+                ctx.font = '16px Inter, Arial, sans-serif';
+                ctx.fillStyle = '#64748b';
+                ctx.fillText('Calculate your own space journey at docket.one', canvas.width/2, 720);
+
+                // Timestamp
+                const now = new Date();
+                ctx.fillText(`Generated on ${now.toLocaleDateString()} at ${now.toLocaleTimeString()}`, canvas.width/2, 750);
+
+                console.log('Custom journey card generated successfully');
+
+                // Display the generated image
+                const shareCanvas = document.getElementById('shareCanvas');
+                shareCanvas.width = canvas.width;
+                shareCanvas.height = canvas.height;
+                const shareCtx = shareCanvas.getContext('2d');
+                shareCtx.drawImage(canvas, 0, 0);
+                
+                // Store the image data
+                capturedImageData = canvas.toDataURL('image/png');
+                
+                // Show the canvas and hide placeholder
+                placeholder.style.display = 'none';
+                shareCanvas.style.display = 'block';
+                
+                // Show share options
+                const shareOptions = document.getElementById('shareOptions');
+                shareOptions.style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error capturing screenshot:', error);
+                // Show error in preview area
+                const previewContent = document.getElementById('previewContent');
+                const placeholder = previewContent.querySelector('.preview-placeholder');
+                placeholder.innerHTML = `
+                    <div class="placeholder-icon">❌</div>
+                    <p>Failed to generate preview. Please try again.</p>
+                `;
+            }
+        }
+
+        async function captureResults() {
+            const captureBtn = document.querySelector('.capture-btn');
+            const btnText = captureBtn.querySelector('.btn-text');
+            const originalText = btnText.textContent;
+            
+            // Show loading state
+            btnText.textContent = 'Capturing...';
+            captureBtn.disabled = true;
+            
+            try {
+                // Get the results panel
+                const resultsPanel = document.getElementById('resultsPanel');
+                
+                if (!resultsPanel || resultsPanel.style.display === 'none') {
+                    alert('Please calculate a journey first to capture results!');
+                    return;
+                }
+
+                // Create a temporary container for better screenshot composition
+                const tempContainer = document.createElement('div');
+                tempContainer.style.cssText = `
+                    position: fixed;
+                    top: -9999px;
+                    left: -9999px;
+                    width: 800px;
+                    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+                    padding: 40px;
+                    border-radius: 20px;
+                    color: white;
+                    font-family: 'Inter', sans-serif;
+                `;
+
+                // Clone and style the content
+                const resultsClone = resultsPanel.cloneNode(true);
+                resultsClone.style.display = 'block';
+                resultsClone.style.background = 'transparent';
+                
+                // Add branding header
+                const header = document.createElement('div');
+                header.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h1 style="color: #3b82f6; font-size: 2rem; margin: 0; font-weight: 700;">🚀 Space Travel Calculator</h1>
+                        <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 1rem;">Journey Analysis Results</p>
+                    </div>
+                `;
+                
+                // Add footer
+                const footer = document.createElement('div');
+                footer.innerHTML = `
+                    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(59, 130, 246, 0.3);">
+                        <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Generated by docket.one • Space Travel Calculator</p>
+                    </div>
+                `;
+
+                tempContainer.appendChild(header);
+                tempContainer.appendChild(resultsClone);
+                tempContainer.appendChild(footer);
+                document.body.appendChild(tempContainer);
+
+                // Capture the screenshot
+                const canvas = await html2canvas(tempContainer, {
+                    backgroundColor: null,
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    width: 800,
+                    height: tempContainer.scrollHeight
+                });
+
+                // Clean up
+                document.body.removeChild(tempContainer);
+
+                // Display the captured image
+                const shareCanvas = document.getElementById('shareCanvas');
+                const previewContent = document.getElementById('previewContent');
+                const placeholder = previewContent.querySelector('.preview-placeholder');
+                
+                shareCanvas.width = canvas.width;
+                shareCanvas.height = canvas.height;
+                const ctx = shareCanvas.getContext('2d');
+                ctx.drawImage(canvas, 0, 0);
+                
+                // Store the image data
+                capturedImageData = canvas.toDataURL('image/png');
+                
+                // Show the canvas and hide placeholder
+                placeholder.style.display = 'none';
+                shareCanvas.style.display = 'block';
+                
+                // Show share options
+                const shareOptions = document.getElementById('shareOptions');
+                shareOptions.style.display = 'block';
+                
+                btnText.textContent = '✓ Captured!';
+                setTimeout(() => {
+                    btnText.textContent = originalText;
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Error capturing screenshot:', error);
+                alert('Failed to capture screenshot. Please try again.');
+                btnText.textContent = originalText;
+            } finally {
+                captureBtn.disabled = false;
+            }
+        }
+
+        function shareToTwitter() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            const text = encodeURIComponent('Check out my space travel journey analysis! 🚀✨ #SpaceTravel #Calculator #Science');
+            const url = encodeURIComponent(window.location.href);
+            
+            // Note: Twitter doesn't support direct image sharing via URL, so we'll open Twitter with text
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+            
+            // Provide instructions for image sharing
+            setTimeout(() => {
+                alert('💡 Tip: After Twitter opens, you can attach the downloaded image to your tweet!');
+            }, 1000);
+        }
+
+        function shareToFacebook() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareToLinkedIn() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('Space Travel Journey Analysis');
+            const summary = encodeURIComponent('Calculated my space travel journey using scientific precision!');
+            
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+        }
+
+        function shareToReddit() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('My Space Travel Journey Analysis Results 🚀');
+            
+            window.open(`https://reddit.com/submit?url=${url}&title=${title}`, '_blank');
+        }
+
+        function shareViaEmail() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            const subject = encodeURIComponent('Check out my Space Travel Journey Analysis!');
+            const body = encodeURIComponent(`Hi there!\n\nI just calculated an amazing space travel journey using the Space Travel Calculator.\n\nCheck out the results: ${window.location.href}\n\n🚀 The calculator uses real astronomical data and physics principles to estimate travel times across the cosmos!\n\nBest regards`);
+            
+            window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
+        }
+
+        function downloadImage() {
+            if (!capturedImageData) {
+                alert('Please capture results first!');
+                return;
+            }
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = `space-travel-results-${new Date().getTime()}.png`;
+            link.href = capturedImageData;
+            
+            // Trigger download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Close share component when clicking outside
+        document.addEventListener('click', function(event) {
+            const shareComponent = document.getElementById('shareComponent');
+            const shareContainer = document.querySelector('.share-container');
+            
+            if (shareComponent && shareComponent.style.display === 'flex') {
+                // Only close if clicking outside the share container AND not on the share button
+                if (!shareContainer.contains(event.target) && !event.target.closest('.share-results-btn')) {
+                    closeShareComponent();
+                }
+            }
+        });
+
+        // Close share component with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const shareComponent = document.getElementById('shareComponent');
+                if (shareComponent && shareComponent.style.display === 'flex') {
+                    closeShareComponent();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

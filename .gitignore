@@ -1,0 +1,43 @@
+# Trae/IDE artifacts
+.trae/
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Environment and local config
+.env
+.env.*
+*.local
+
+# Logs and temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Build/coverage outputs
+dist/
+build/
+coverage/
+
+# Documentation (per request)
+*.md
+
+# Optional local tooling scripts not part of deployed site
+scripts/
+tools/
+*.ps1
+*.sh
+*.bat
+
+# Local exported credentials or keys (do not commit)
+DO_NOT_COMMIT_SSH_KEY.pub

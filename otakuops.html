@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otaku Ops - Anime, Manga & Gaming Calculators | Docket One</title>
+    <link rel="stylesheet" href="category-template.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🎮</span>
+                    <span class="badge-text">Otaku Culture</span>
+                </div>
+                <h1 class="hero-title">Otaku Ops</h1>
+                <p class="hero-description">Dive into the world of anime, manga, and gaming with specialized calculators for true otaku culture enthusiasts.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Calculators</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToCalculators()">
+                        <span class="btn-icon">🚀</span>
+                        Enter the Otaku Zone
+                    </button>
+                    <button class="btn btn-secondary">
+                        <span class="btn-icon">📱</span>
+                        Quick Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Calculator</h2>
+                <p class="section-subtitle">Try our most popular calculator in this category</p>
+            </div>
+            <div class="featured-calculator">
+                <div class="featured-content">
+                    <div class="featured-icon">📺</div>
+                    <h3 class="featured-title">Anime Binge Calculator</h3>
+                    <p class="featured-description">Calculate how long it will take to binge-watch your favorite anime series. Plan your viewing schedule and discover new shows to add to your watchlist.</p>
+                    <div class="featured-tags">
+                        <span class="tag">Anime</span>
+                        <span class="tag">Binge</span>
+                        <span class="tag">Time</span>
+                        <span class="tag">Planning</span>
+                    </div>
+                    <button class="btn btn-featured">
+                        <span class="btn-icon">🎯</span>
+                        <a href="/pages/OtakuOps/anime-binge-calculator.html" class="btn-link">Calculate Binge Time</a>
+                    </button>
+                </div>
+                <div class="featured-preview">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-input">
+                                <div class="input-label">Episodes</div>
+                                <div class="input-field">366 episodes</div>
+                            </div>
+                            <div class="mockup-result">
+                                <div class="result-label">Binge Time</div>
+                                <div class="result-value">6 days, 2 hours</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Grid -->
+    <section id="calculators" class="calculators-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Otaku Ops Calculators</h2>
+                <p class="section-subtitle">Choose from our comprehensive collection of anime, manga, and gaming calculators</p>
+            </div>
+            <div class="calculators-grid">
+                
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">📺</div>
+                        <div class="card-badge">Popular</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Anime Binge Calculator</h3>
+                        <p class="card-description">Calculate how long it will take to binge-watch your favorite anime series. Plan your viewing schedule and discover new shows.</p>
+                        <div class="card-tags">
+                            <span class="tag">Anime</span>
+                            <span class="tag">Binge</span>
+                            <span class="tag">Time</span>
+                            <span class="tag">Planning</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/OtakuOps/anime-binge-calculator.html">
+                            <span class="btn-text">Calculate Binge</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎮</div>
+                        <div class="card-badge">Gaming</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Gaming Addiction Calculator</h3>
+                        <p class="card-description">Analyze your gaming habits and calculate the time and money invested in your favorite games. Get insights into your gaming lifestyle.</p>
+                        <div class="card-tags">
+                            <span class="tag">Gaming</span>
+                            <span class="tag">Addiction</span>
+                            <span class="tag">Time</span>
+                            <span class="tag">Analysis</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/OtakuOps/gaming-addiction-calculator.html">
+                            <span class="btn-text">Analyze Gaming</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">📚</div>
+                        <div class="card-badge">Manga</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Manga Collection Value</h3>
+                        <p class="card-description">Calculate the estimated value of your manga collection. Track prices, rarity, and condition to understand your collection's worth.</p>
+                        <div class="card-tags">
+                            <span class="tag">Manga</span>
+                            <span class="tag">Collection</span>
+                            <span class="tag">Value</span>
+                            <span class="tag">Tracking</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/OtakuOps/manga-collection-value.html">
+                            <span class="btn-text">Value Collection</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏆</div>
+                        <div class="card-badge">Achievement</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Achievement Hunter Score</h3>
+                        <p class="card-description">Calculate your achievement hunting prowess across different gaming platforms. Track completion rates and compare with other gamers.</p>
+                        <div class="card-tags">
+                            <span class="tag">Achievement</span>
+                            <span class="tag">Gaming</span>
+                            <span class="tag">Score</span>
+                            <span class="tag">Tracking</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Calculate Score</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎭</div>
+                        <div class="card-badge">Cosplay</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cosplay Budget Calculator</h3>
+                        <p class="card-description">Plan and budget for your next cosplay project. Calculate material costs, time investment, and complexity ratings for accurate planning.</p>
+                        <div class="card-tags">
+                            <span class="tag">Cosplay</span>
+                            <span class="tag">Budget</span>
+                            <span class="tag">Planning</span>
+                            <span class="tag">Materials</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Plan Cosplay</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎲</div>
+                        <div class="card-badge">RPG</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">RPG Character Stats</h3>
+                        <p class="card-description">Generate and calculate optimal character stats for your RPG adventures. Balance attributes and plan character builds effectively.</p>
+                        <div class="card-tags">
+                            <span class="tag">RPG</span>
+                            <span class="tag">Character</span>
+                            <span class="tag">Stats</span>
+                            <span class="tag">Building</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Build Character</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎪</div>
+                        <div class="card-badge">Convention</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Convention Budget Planner</h3>
+                        <p class="card-description">Plan your anime convention expenses including tickets, merchandise, food, and travel. Stay within budget while maximizing your con experience.</p>
+                        <div class="card-tags">
+                            <span class="tag">Convention</span>
+                            <span class="tag">Budget</span>
+                            <span class="tag">Planning</span>
+                            <span class="tag">Travel</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Plan Convention</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚔️</div>
+                        <div class="card-badge">Battle</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Anime Power Level</h3>
+                        <p class="card-description">Calculate and compare power levels of your favorite anime characters. Create tier lists and battle simulations based on canonical abilities.</p>
+                        <div class="card-tags">
+                            <span class="tag">Anime</span>
+                            <span class="tag">Power</span>
+                            <span class="tag">Battle</span>
+                            <span class="tag">Comparison</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Calculate Power</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--#include file="footer-template.html" -->
+
+    <script src="category-template.js"></script>
+    <script>
+        function scrollToCalculators() {
+            document.getElementById('calculators').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Travel Calculator - GeekGalaxy</title>
+    <meta name="description" content="Calculate travel times and distances for interplanetary journeys. Plan your space missions with our advanced space travel calculator.">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../styles/GeekGalaxy/space-travel-calculator.css">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="space-hero">
+        <div class="container space-container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a> > <a href="../../geekgalaxy.html">GeekGalaxy</a> > Space Travel Calculator
+            </div>
+
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h1 class="hero-title">🚀 Space Travel Calculator</h1>
+                <p class="hero-subtitle">Plan your interplanetary journey with precision. Calculate travel times, distances, and optimal launch windows for space missions.</p>
+            </div>
+
+            <!-- Quick Start Section -->
+            <section class="quick-start-section">
+                <h2 class="section-title-space">🎯 Quick Start</h2>
+                <p class="section-hint">Select your destination and propulsion system to calculate your space journey</p>
+                
+                <div class="quick-start-grid">
+                    <div class="destination-selector">
+                        <label class="form-label">Select Destination 
+                            <span class="help-tooltip" data-tooltip="Choose from popular destinations or explore all cosmic locations">ℹ️</span>
+                        </label>
+                        <div class="destination-mode-toggle">
+                            <button class="mode-btn active" id="quickStartBtn" data-mode="popular">🚀 Quick Start</button>
+                            <button class="mode-btn" id="allDestinationsBtn" data-mode="all">🌌 All Destinations</button>
+                        </div>
+                    </div>
+                    
+                    <div class="contextual-help">
+                        <span class="help-icon">💡</span>
+                        <strong>Quick Start:</strong> Popular destinations perfect for beginners. <strong>All Destinations:</strong> Complete catalog including distant galaxies and fictional locations.
+                    </div>
+                    
+                    <!-- Destination Grid Placeholder -->
+                    <div class="destination-grid-container">
+                        <div class="destination-grid" id="destinationGrid">
+                            <!-- Destinations will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel" id="resultsPanel" style="display: none;">
+                <h2 class="section-title-space">🌌 Journey Analysis 
+                    <span class="help-tooltip" data-tooltip="Real-time calculations based on physics and astronomical data">ℹ️</span>
+                </h2>
+                
+                <div class="contextual-help">
+                    <span class="help-icon">📊</span>
+                    Results update instantly as you change selections. <strong>Travel Time:</strong> Based on distance ÷ speed. <strong>Fuel:</strong> Estimated consumption for the journey.
+                </div>
+                
+                <div class="journey-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="travelTime">--</div>
+                        <div class="stat-label">Travel Time</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="averageSpeed">--</div>
+                        <div class="stat-label">Average Speed</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="distance">--</div>
+                        <div class="stat-label">Distance</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="fuelRequired">--</div>
+                        <div class="stat-label">Fuel Required</div>
+                    </div>
+                </div>
+                
+                <!-- Share Results Button -->
+                <div class="results-actions">
+                    <button class="btn-space share-results-btn" onclick="openShareComponent(event)">
+                        <span class="btn-icon">📤</span>
+                        <span class="btn-text">Share Results</span>
+                    </button>
+                </div>
+
+                <div class="transfer-windows" id="transferWindows" style="display: none;">
+                    <h3 class="section-title-space">🚀 Upcoming Hohmann Transfer Windows</h3>
+                    <table class="window-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Month</th>
+                                <th>Optimal Days</th>
+                                <th>Delta-V Required</th>
+                            </tr>
+                        </thead>
+                        <tbody id="windowTableBody">
+                            <!-- Transfer windows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Description Section -->
+            <section class="description-section">
+                <h2 class="section-title-space">📖 About Space Travel Calculations</h2>
+                <div class="section-description">
+                    <p>Our Space Travel Calculator uses real astronomical data and physics principles to provide accurate estimates for interplanetary travel. The calculations consider orbital mechanics, transfer windows, and various propulsion technologies to give you realistic mission parameters.</p>
+                    
+                    <h3 class="section-subtitle">Key Features:</h3>
+                    <ul>
+                        <li><strong>Hohmann Transfer Orbits:</strong> Calculate the most energy-efficient paths between planets</li>
+                        <li><strong>Multiple Propulsion Systems:</strong> Compare chemical rockets, ion drives, and theoretical propulsion</li>
+                        <li><strong>Launch Windows:</strong> Find optimal departure times for minimum energy requirements</li>
+                        <li><strong>Real-time Data:</strong> Uses current planetary positions and orbital mechanics</li>
+                    </ul>
+
+                    <h3 class="section-subtitle">How It Works:</h3>
+                    <p>The calculator uses Kepler's laws of planetary motion and the vis-viva equation to determine transfer orbits. It accounts for the gravitational influence of the Sun and calculates the delta-v (change in velocity) required for each mission phase.</p>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2 class="section-title-space">❓ Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <h3>How accurate are these calculations?</h3>
+                    <p>Our calculations are based on simplified orbital mechanics and provide good estimates for mission planning. Real space missions require much more detailed analysis including gravitational assists, atmospheric effects, and precise timing.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What is a Hohmann transfer orbit?</h3>
+                    <p>A Hohmann transfer orbit is an elliptical orbit that efficiently transfers a spacecraft between two circular orbits. It's the most fuel-efficient way to travel between planets, though not always the fastest.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Why do launch windows matter?</h3>
+                    <p>Planets are constantly moving in their orbits. Launch windows occur when the departure and destination planets are properly aligned to minimize the energy required for the transfer.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What's the difference between chemical and ion propulsion?</h3>
+                    <p>Chemical rockets provide high thrust but limited fuel efficiency. Ion drives are extremely fuel-efficient but provide very low thrust, requiring longer acceleration periods.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can I use this for real mission planning?</h3>
+                    <p>This calculator is for educational and entertainment purposes. Real mission planning requires sophisticated software that accounts for many additional factors not included in our simplified model.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Share Component -->
+    <div id="shareComponent"></div>
+
+    <!-- Scripts -->
+    <script src="../../shared-components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load header and footer
+            if (typeof SharedComponents !== 'undefined') {
+                SharedComponents.injectHeader('header-placeholder');
+                SharedComponents.injectFooter('footer-placeholder');
+            }
+        });
+    </script>
+</body>
+</html>

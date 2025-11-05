@@ -1,0 +1,599 @@
+<!-- Premium Share Component Template -->
+<!-- 
+    REUSABLE SHARE COMPONENT FOR ALL CALCULATORS
+    
+    INTEGRATION INSTRUCTIONS:
+    1. Include this HTML structure in your calculator page
+    2. Add the CSS styles to your stylesheet
+    3. Include the JavaScript functions in your script section
+    4. Add html2canvas library: <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    5. Add a "Share Results" button that calls openShareComponent()
+    
+    CUSTOMIZATION:
+    - Update the branding in captureResults() function
+    - Modify the resultsPanel selector to match your calculator's results container
+    - Adjust styling colors to match your calculator's theme
+-->
+
+<!-- HTML Structure -->
+<div id="shareComponent" class="share-overlay" style="display: none;">
+    <div class="share-container">
+        <div class="share-header">
+            <h3>📤 Share Your Results</h3>
+            <button class="close-btn" onclick="closeShareComponent()">×</button>
+        </div>
+        
+        <div class="share-content">
+            <div class="preview-section">
+                <h4>📸 Preview</h4>
+                <div id="previewContent" class="preview-content">
+                    <div class="preview-placeholder">
+                        <div class="placeholder-icon">🖼️</div>
+                        <p>Click "Capture Results" to generate a shareable image</p>
+                    </div>
+                    <canvas id="shareCanvas" style="display: none;"></canvas>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <button class="capture-btn" onclick="captureResults()">
+                    <span class="btn-icon">📷</span>
+                    <span class="btn-text">Capture Results</span>
+                </button>
+            </div>
+            
+            <div id="shareOptions" class="share-options" style="display: none;">
+                <h4>🚀 Share To</h4>
+                <div class="share-buttons">
+                    <button class="share-btn twitter" onclick="shareToTwitter()">
+                        <span class="share-icon">🐦</span>
+                        <span>Twitter</span>
+                    </button>
+                    <button class="share-btn facebook" onclick="shareToFacebook()">
+                        <span class="share-icon">📘</span>
+                        <span>Facebook</span>
+                    </button>
+                    <button class="share-btn linkedin" onclick="shareToLinkedIn()">
+                        <span class="share-icon">💼</span>
+                        <span>LinkedIn</span>
+                    </button>
+                    <button class="share-btn reddit" onclick="shareToReddit()">
+                        <span class="share-icon">🤖</span>
+                        <span>Reddit</span>
+                    </button>
+                    <button class="share-btn email" onclick="shareViaEmail()">
+                        <span class="share-icon">📧</span>
+                        <span>Email</span>
+                    </button>
+                    <button class="share-btn download" onclick="downloadImage()">
+                        <span class="share-icon">💾</span>
+                        <span>Download</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS Styles -->
+<style>
+/* Premium Share Component Styles */
+.share-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.share-container {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    animation: slideIn 0.3s ease-out;
+}
+
+.share-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.share-header h3 {
+    color: #3b82f6;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: #ef4444;
+    color: white;
+    transform: scale(1.1);
+}
+
+.share-content h4 {
+    color: #e2e8f0;
+    margin: 0 0 15px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.preview-section {
+    margin-bottom: 25px;
+}
+
+.preview-content {
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px dashed rgba(59, 130, 246, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-placeholder {
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.placeholder-icon {
+    font-size: 3rem;
+    opacity: 0.7;
+}
+
+.preview-placeholder p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+#shareCanvas {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.action-section {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.capture-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.capture-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.capture-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.share-options {
+    animation: slideIn 0.3s ease-out;
+}
+
+.share-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.share-btn {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.share-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+}
+
+.share-btn.twitter:hover {
+    background: rgba(29, 161, 242, 0.2);
+    border-color: #1da1f2;
+}
+
+.share-btn.facebook:hover {
+    background: rgba(24, 119, 242, 0.2);
+    border-color: #1877f2;
+}
+
+.share-btn.linkedin:hover {
+    background: rgba(10, 102, 194, 0.2);
+    border-color: #0a66c2;
+}
+
+.share-btn.reddit:hover {
+    background: rgba(255, 69, 0, 0.2);
+    border-color: #ff4500;
+}
+
+.share-btn.email:hover {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+}
+
+.share-btn.download:hover {
+    background: rgba(168, 85, 247, 0.2);
+    border-color: #a855f7;
+}
+
+.share-icon {
+    font-size: 1.1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .share-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .share-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .share-header h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .share-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .capture-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+</style>
+
+<!-- JavaScript Functions -->
+<script>
+// Premium Share Component Functions
+let capturedImageData = null;
+
+function openShareComponent() {
+    const shareComponent = document.getElementById('shareComponent');
+    shareComponent.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+}
+
+function closeShareComponent() {
+    const shareComponent = document.getElementById('shareComponent');
+    shareComponent.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Reset the component state
+    const shareOptions = document.getElementById('shareOptions');
+    const previewContent = document.getElementById('previewContent');
+    const shareCanvas = document.getElementById('shareCanvas');
+    
+    shareOptions.style.display = 'none';
+    shareCanvas.style.display = 'none';
+    previewContent.querySelector('.preview-placeholder').style.display = 'flex';
+    capturedImageData = null;
+}
+
+async function captureResults() {
+    const captureBtn = document.querySelector('.capture-btn');
+    const btnText = captureBtn.querySelector('.btn-text');
+    const originalText = btnText.textContent;
+    
+    // Show loading state
+    btnText.textContent = 'Capturing...';
+    captureBtn.disabled = true;
+    
+    try {
+        // CUSTOMIZE: Update this selector to match your calculator's results container
+        const resultsPanel = document.getElementById('resultsPanel');
+        
+        if (!resultsPanel || resultsPanel.style.display === 'none') {
+            alert('Please calculate results first to capture them!');
+            return;
+        }
+
+        // Create a temporary container for better screenshot composition
+        const tempContainer = document.createElement('div');
+        tempContainer.style.cssText = `
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            width: 800px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        `;
+
+        // Clone and style the content
+        const resultsClone = resultsPanel.cloneNode(true);
+        resultsClone.style.display = 'block';
+        resultsClone.style.background = 'transparent';
+        
+        // CUSTOMIZE: Update branding to match your calculator
+        const header = document.createElement('div');
+        header.innerHTML = `
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h1 style="color: #3b82f6; font-size: 2rem; margin: 0; font-weight: 700;">🧮 Calculator Results</h1>
+                <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 1rem;">Analysis Results</p>
+            </div>
+        `;
+        
+        // Add footer
+        const footer = document.createElement('div');
+        footer.innerHTML = `
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(59, 130, 246, 0.3);">
+                <p style="color: #64748b; font-size: 0.9rem; margin: 0;">Generated by docket.one</p>
+            </div>
+        `;
+
+        tempContainer.appendChild(header);
+        tempContainer.appendChild(resultsClone);
+        tempContainer.appendChild(footer);
+        document.body.appendChild(tempContainer);
+
+        // Capture the screenshot
+        const canvas = await html2canvas(tempContainer, {
+            backgroundColor: null,
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            width: 800,
+            height: tempContainer.scrollHeight
+        });
+
+        // Clean up
+        document.body.removeChild(tempContainer);
+
+        // Display the captured image
+        const shareCanvas = document.getElementById('shareCanvas');
+        const previewContent = document.getElementById('previewContent');
+        const placeholder = previewContent.querySelector('.preview-placeholder');
+        
+        shareCanvas.width = canvas.width;
+        shareCanvas.height = canvas.height;
+        const ctx = shareCanvas.getContext('2d');
+        ctx.drawImage(canvas, 0, 0);
+        
+        // Store the image data
+        capturedImageData = canvas.toDataURL('image/png');
+        
+        // Show the canvas and hide placeholder
+        placeholder.style.display = 'none';
+        shareCanvas.style.display = 'block';
+        
+        // Show share options
+        const shareOptions = document.getElementById('shareOptions');
+        shareOptions.style.display = 'block';
+        
+        btnText.textContent = '✓ Captured!';
+        setTimeout(() => {
+            btnText.textContent = originalText;
+        }, 2000);
+        
+    } catch (error) {
+        console.error('Error capturing screenshot:', error);
+        alert('Failed to capture screenshot. Please try again.');
+        btnText.textContent = originalText;
+    } finally {
+        captureBtn.disabled = false;
+    }
+}
+
+function shareToTwitter() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    // CUSTOMIZE: Update the sharing text to match your calculator
+    const text = encodeURIComponent('Check out my calculator results! 🧮✨ #Calculator #Math #Science');
+    const url = encodeURIComponent(window.location.href);
+    
+    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+    
+    setTimeout(() => {
+        alert('💡 Tip: After Twitter opens, you can attach the downloaded image to your tweet!');
+    }, 1000);
+}
+
+function shareToFacebook() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+}
+
+function shareToLinkedIn() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    const url = encodeURIComponent(window.location.href);
+    // CUSTOMIZE: Update title and summary to match your calculator
+    const title = encodeURIComponent('Calculator Analysis Results');
+    const summary = encodeURIComponent('Calculated results using advanced mathematical precision!');
+    
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+}
+
+function shareToReddit() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    const url = encodeURIComponent(window.location.href);
+    // CUSTOMIZE: Update title to match your calculator
+    const title = encodeURIComponent('My Calculator Results 🧮');
+    
+    window.open(`https://reddit.com/submit?url=${url}&title=${title}`, '_blank');
+}
+
+function shareViaEmail() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    // CUSTOMIZE: Update subject and body to match your calculator
+    const subject = encodeURIComponent('Check out my Calculator Results!');
+    const body = encodeURIComponent(`Hi there!\n\nI just calculated some results using this amazing calculator.\n\nCheck it out: ${window.location.href}\n\n🧮 The calculator provides accurate mathematical analysis!\n\nBest regards`);
+    
+    window.open(`mailto:?subject=${subject}&body=${body}`, '_self');
+}
+
+function downloadImage() {
+    if (!capturedImageData) {
+        alert('Please capture results first!');
+        return;
+    }
+    
+    // Create download link
+    const link = document.createElement('a');
+    link.download = `calculator-results-${new Date().getTime()}.png`;
+    link.href = capturedImageData;
+    
+    // Trigger download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Close share component when clicking outside
+document.addEventListener('click', function(event) {
+    const shareComponent = document.getElementById('shareComponent');
+    const shareContainer = document.querySelector('.share-container');
+    
+    if (shareComponent && shareComponent.style.display === 'flex') {
+        if (!shareContainer.contains(event.target)) {
+            closeShareComponent();
+        }
+    }
+});
+
+// Close share component with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        const shareComponent = document.getElementById('shareComponent');
+        if (shareComponent && shareComponent.style.display === 'flex') {
+            closeShareComponent();
+        }
+    }
+});
+</script>
+
+<!-- 
+INTEGRATION EXAMPLE:
+Add this button to your calculator to trigger the share component:
+
+<button class="share-results-btn" onclick="openShareComponent()">
+    <span class="btn-icon">📤</span>
+    <span>Share Results</span>
+</button>
+
+Don't forget to include html2canvas library:
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+-->

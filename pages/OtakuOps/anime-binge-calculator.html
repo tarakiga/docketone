@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime Binge Calculator | Otaku Ops</title>
+    <meta name="description" content="Calculate how long it will take to binge-watch your favorite anime series. Plan your viewing schedule and discover new shows." />
+    <link rel="stylesheet" href="/styles/OtakuOps/anime-binge-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/otakuops.html">Otaku Ops</a></li>
+            <li aria-current="page">Anime Binge Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Anime Binge Calculator</h1>
+            <p>Estimate total watch time and plan a binge schedule for any anime series.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Anime Binge Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Episodes</label>
+                        <input type="number" placeholder="e.g., 24" />
+                        <label>Avg. Episode Length (minutes)</label>
+                        <input type="number" placeholder="e.g., 23" />
+                        <label>Daily Watch Time (hours)</label>
+                        <input type="number" placeholder="e.g., 4" />
+                        <button class="btn-primary">Calculate</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Results</h2>
+                        <p>Total watch time: <strong>—</strong></p>
+                        <p>Days to finish: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>This tool helps anime fans plan their binge sessions with clarity. Enter the number of episodes, average length, and your daily watch time to get a realistic schedule.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Does it include openings and endings?</summary>
+                <p>You can adjust average episode length to include or exclude OP/ED as you prefer.</p>
+            </details>
+            <details>
+                <summary>Can I factor in breaks?</summary>
+                <p>Use daily watch time to account for breaks or multi-day pacing.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

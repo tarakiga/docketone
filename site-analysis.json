@@ -1,0 +1,186 @@
+{
+  "timestamp": "2025-11-01T01:03:08.347Z",
+  "url": "https://www.docket.one",
+  "title": "Docket One - Calculators That Actually Matter",
+  "navigation": [
+    {
+      "text": "🧮 Docket One",
+      "href": "https://www.docket.one/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Big Kid Math",
+      "href": "https://www.docket.one/pages/BigKidMath/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Cipher Lab",
+      "href": "https://www.docket.one/pages/CipherLab/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Geek Galaxy",
+      "href": "https://www.docket.one/pages/GeekGalaxy/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Life Hacks",
+      "href": "https://www.docket.one/pages/LifeHacks/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Math Magik",
+      "href": "https://www.docket.one/pages/Math_Magik/index.html",
+      "tagName": "A"
+    },
+    {
+      "text": "Otaku Ops",
+      "href": "https://www.docket.one/pages/Otaku_Ops/index.html",
+      "tagName": "A"
+    }
+  ],
+  "header": {
+    "exists": true,
+    "innerHTML": "\n                <div class=\"nav-container\">\n                    <div class=\"nav-logo\">\n                        <a href=\"./index.html\" aria-label=\"Home\">🧮 Docket One</a>\n                    </div>\n                    <div class=\"nav-search\" role=\"search\">\n                        <input type=\"text\" id=\"calc-search\" placeholder=\"Search calculators...\" class=\"search-input\" aria-label=\"Search calculators\" aria-expanded=\"false\" aria-controls=\"search-results\" style=\"\">\n                        <div id...",
+    "classes": "main-nav"
+  },
+  "footer": {
+    "exists": true,
+    "innerHTML": "\n    <div class=\"footer-container\">\n        <div class=\"footer-content\">\n            <div class=\"footer-section\">\n                <h4>🎯 About Docket.One</h4>\n                <p>Making life easier (and more fun) with calculators that actually matter. From figuring out if you                    should buy a car or just Uber everywhere, to calculating your caffeine half-life, we've got the                    tools for modern life.</p>                <p>Practical meets playful. Because adulting is ...",
+    "classes": "footer"
+  },
+  "contentAreas": [
+    {
+      "tagName": "SECTION",
+      "classes": "hero",
+      "id": "",
+      "textPreview": "🎯\n                Calculators That Actually Matter\n            \n            Calculate, Don't Guess\n..."
+    },
+    {
+      "tagName": "SECTION",
+      "classes": "calculator-teaser",
+      "id": "calculator",
+      "textPreview": "Need Something Quick? Try Our Boring Calculator\n                \n                    Sure, you could..."
+    },
+    {
+      "tagName": "SECTION",
+      "classes": "converter-content",
+      "id": "",
+      "textPreview": "Convert between different units of length, including metric and\n                            imperial..."
+    },
+    {
+      "tagName": "SECTION",
+      "classes": "blog-section",
+      "id": "",
+      "textPreview": "Latest from Our Blog\n            Discover insights, tips, and stories from our calculator experts\n\n ..."
+    },
+    {
+      "tagName": "SECTION",
+      "classes": "categories-section",
+      "id": "categories",
+      "textPreview": "Six Worlds of Calculation\n                Each category designed for different aspects of modern lif..."
+    }
+  ],
+  "internalLinks": [
+    {
+      "text": "🧮 Docket One",
+      "href": "https://www.docket.one/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Big Kid Math",
+      "href": "https://www.docket.one/pages/BigKidMath/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Cipher Lab",
+      "href": "https://www.docket.one/pages/CipherLab/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Geek Galaxy",
+      "href": "https://www.docket.one/pages/GeekGalaxy/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Life Hacks",
+      "href": "https://www.docket.one/pages/LifeHacks/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Math Magik",
+      "href": "https://www.docket.one/pages/Math_Magik/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Otaku Ops",
+      "href": "https://www.docket.one/pages/Otaku_Ops/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "🚀 Explore Fun Calculators",
+      "href": "https://www.docket.one/#categories",
+      "isInternal": true
+    },
+    {
+      "text": "📱 Try Quick Converter",
+      "href": "https://www.docket.one/#calculator",
+      "isInternal": true
+    },
+    {
+      "text": "☕ Calculate Your Caffeine Half-Life",
+      "href": "https://www.docket.one/pages/BigKidMath/Caffeine%20Half-Life%20Calculator.html",
+      "isInternal": true
+    },
+    {
+      "text": "🧟 Plan Your Zombie Survival",
+      "href": "https://www.docket.one/pages/GeekGalaxy/Zombie%20Apocalypse%20Survival%20Calculator.html",
+      "isInternal": true
+    },
+    {
+      "text": "👥 Explore Generational Timeline",
+      "href": "https://www.docket.one/pages/BigKidMath/Generational%20Timeline%20Calculator.html",
+      "isInternal": true
+    },
+    {
+      "text": "🚀 Calculate Space Travel Time",
+      "href": "https://www.docket.one/pages/GeekGalaxy/Space%20Travel%20Time%20Calculator.html",
+      "isInternal": true
+    },
+    {
+      "text": "🚗 Car vs Uber Calculator",
+      "href": "https://www.docket.one/pages/BigKidMath/Car%20Ownership%20vs.%20Uber%20Cost%20Calculator.html",
+      "isInternal": true
+    },
+    {
+      "text": "📡 Morse Code Translator",
+      "href": "https://www.docket.one/pages/CipherLab/Morse%20Code%20Translator.html",
+      "isInternal": true
+    },
+    {
+      "text": "View All Posts →",
+      "href": "https://blog.docket.one/",
+      "isInternal": true
+    },
+    {
+      "text": "Explore BigKidMath →",
+      "href": "https://www.docket.one/pages/BigKidMath/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Enter CipherLab →",
+      "href": "https://www.docket.one/pages/CipherLab/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Launch into GeekGalaxy →",
+      "href": "https://www.docket.one/pages/GeekGalaxy/index.html",
+      "isInternal": true
+    },
+    {
+      "text": "Discover LifeHacks →",
+      "href": "https://www.docket.one/pages/LifeHacks/index.html",
+      "isInternal": true
+    }
+  ]
+}

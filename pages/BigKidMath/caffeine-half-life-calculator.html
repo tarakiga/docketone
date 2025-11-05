@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caffeine Half-Life Calculator | Big Kid Math</title>
+    <meta name="description" content="Track your caffeine metabolism and optimize your sleep schedule based on intake timing and quantity." />
+    <link rel="stylesheet" href="/styles/BigKidMath/caffeine-half-life-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/bigkidmath.html">Big Kid Math</a></li>
+            <li aria-current="page">Caffeine Half-Life Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Caffeine Half-Life Calculator</h1>
+            <p>Estimate remaining caffeine at bedtime and plan your intake better.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Caffeine Half-Life Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Intake (mg)</label>
+                        <input type="number" placeholder="e.g., 200" />
+                        <label>Intake time</label>
+                        <input type="time" />
+                        <label>Bedtime</label>
+                        <input type="time" />
+                        <button class="btn-primary">Calculate</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Results</h2>
+                        <p>Remaining caffeine: <strong>—</strong></p>
+                        <p>Recommended cutoff: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Uses typical half-life ranges to estimate remaining caffeine by bedtime, helping you fine-tune alertness and sleep quality.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>What half-life is assumed?</summary>
+                <p>We assume 5–6 hours; results are estimates and vary by individual.</p>
+            </details>
+            <details>
+                <summary>Does decaf count?</summary>
+                <p>Yes, decaf contains small amounts; add it to intake.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caesar Cipher Calculator | Cipher Lab</title>
+    <meta name="description" content="Encrypt and decrypt messages using the classical Caesar cipher. Learn the basics of cryptography." />
+    <link rel="stylesheet" href="/styles/CipherLab/caesar-cipher-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/cipherlab.html">Cipher Lab</a></li>
+            <li aria-current="page">Caesar Cipher Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Caesar Cipher Calculator</h1>
+            <p>Quickly encode or decode text using a shift value.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Caesar Cipher Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Text</label>
+                        <input type="text" placeholder="HELLO WORLD" />
+                        <label>Shift</label>
+                        <input type="number" placeholder="e.g., 3" />
+                        <button class="btn-primary">Encode</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Result</h2>
+                        <p>Output: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>A foundational cipher used for learning and demonstrations, not secure for modern communication.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Is Caesar cipher secure?</summary>
+                <p>No. It’s educational and easily broken; use modern cryptography for security.</p>
+            </details>
+            <details>
+                <summary>Can I use negative shifts?</summary>
+                <p>Yes, it’s equivalent to decoding or shifting the other direction.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

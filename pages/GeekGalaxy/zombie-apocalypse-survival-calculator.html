@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Apocalypse Survival Calculator | Geek Galaxy</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../styles/GeekGalaxy/zombie-apocalypse-survival-calculator.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="zombie-hero">
+        <div class="container zombie-container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="../../index.html">Home</a> > 
+                <a href="../../geekgalaxy.html">GeekGalaxy</a> > 
+                Zombie Apocalypse Survival Calculator
+            </div>
+            
+            <div class="hero-content text-center">
+                <h1 class="hero-title">🧟 Zombie Apocalypse Survival Calculator</h1>
+                <p class="hero-subtitle">Calculate your chances of surviving the undead uprising</p>
+            </div>
+
+            <!-- Survival Stats -->
+            <div class="survival-control">
+                <div class="stats-header-controls">
+                    <h2 class="section-title-zombie">
+                        💪 Personal Stats
+                        <span class="help-tooltip" data-tooltip="Your personal abilities determine your base survival chances. Higher stats mean better survival odds.">ℹ️</span>
+                    </h2>
+                </div>
+                
+                <div class="contextual-help">
+                    <span class="help-icon">💡</span>
+                    <strong>Quick Tips:</strong> Be honest about your abilities. Physical fitness affects combat and endurance. Survival skills help with finding resources. Resourcefulness determines problem-solving ability.
+                </div>
+                
+                <p class="section-hint">Select your skill level for each attribute:</p>
+                
+                <div class="stats-category">
+                    <h4 class="stat-category-title">🏃‍♂️ Physical Fitness</h4>
+                    <div class="stat-options">
+                        <div class="stat-option-card" data-stat="fitness" data-value="2">
+                            <div class="stat-level">Beginner</div>
+                            <div class="stat-description">Basic fitness • Limited endurance</div>
+                            <div class="stat-value">2/10</div>
+                        </div>
+                        <div class="stat-option-card selected" data-stat="fitness" data-value="5">
+                            <div class="stat-level">Average</div>
+                            <div class="stat-description">Moderate fitness • Regular exercise</div>
+                            <div class="stat-value">5/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="fitness" data-value="8">
+                            <div class="stat-level">Athletic</div>
+                            <div class="stat-description">High fitness • Excellent endurance</div>
+                            <div class="stat-value">8/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="fitness" data-value="10">
+                            <div class="stat-level">Elite</div>
+                            <div class="stat-description">Peak condition • Military/athlete level</div>
+                            <div class="stat-value">10/10</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-category">
+                    <h4 class="stat-category-title">🎯 Survival Skills</h4>
+                    <div class="stat-options">
+                        <div class="stat-option-card" data-stat="skills" data-value="2">
+                            <div class="stat-level">Novice</div>
+                            <div class="stat-description">Basic camping • Limited outdoor experience</div>
+                            <div class="stat-value">2/10</div>
+                        </div>
+                        <div class="stat-option-card selected" data-stat="skills" data-value="5">
+                            <div class="stat-level">Experienced</div>
+                            <div class="stat-description">Regular outdoors • Some survival training</div>
+                            <div class="stat-value">5/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="skills" data-value="8">
+                            <div class="stat-level">Expert</div>
+                            <div class="stat-description">Wilderness expert • Advanced skills</div>
+                            <div class="stat-value">8/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="skills" data-value="10">
+                            <div class="stat-level">Master</div>
+                            <div class="stat-description">Survival instructor • Military training</div>
+                            <div class="stat-value">10/10</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-category">
+                    <h4 class="stat-category-title">🧠 Resourcefulness</h4>
+                    <div class="stat-options">
+                        <div class="stat-option-card" data-stat="resourcefulness" data-value="2">
+                            <div class="stat-level">Basic</div>
+                            <div class="stat-description">Simple problem solving • Follows instructions</div>
+                            <div class="stat-value">2/10</div>
+                        </div>
+                        <div class="stat-option-card selected" data-stat="resourcefulness" data-value="5">
+                            <div class="stat-level">Capable</div>
+                            <div class="stat-description">Good problem solver • Adapts well</div>
+                            <div class="stat-value">5/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="resourcefulness" data-value="8">
+                            <div class="stat-level">Innovative</div>
+                            <div class="stat-description">Creative solutions • Quick thinking</div>
+                            <div class="stat-value">8/10</div>
+                        </div>
+                        <div class="stat-option-card" data-stat="resourcefulness" data-value="10">
+                            <div class="stat-level">Genius</div>
+                            <div class="stat-description">Brilliant strategist • MacGyver-level</div>
+                            <div class="stat-value">10/10</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Selection -->
+            <div class="survival-control">
+                <h2 class="section-title-zombie">
+                    👥 Choose Your Team
+                </h2>
+                
+                <div class="team-section">
+                    <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">
+                        Select up to 3 allies to join your survival group:
+                    </p>
+                    
+                    <div class="team-grid" id="teamGrid">
+                        <div class="team-member" data-member="medic">
+                            <div class="team-member-icon">🏥</div>
+                            <div class="team-member-name">Field Medic</div>
+                            <div class="team-member-skill">Healing & First Aid</div>
+                        </div>
+                        
+                        <div class="team-member" data-member="soldier">
+                            <div class="team-member-icon">🪖</div>
+                            <div class="team-member-name">Ex-Military</div>
+                            <div class="team-member-skill">Combat & Tactics</div>
+                        </div>
+                        
+                        <div class="team-member" data-member="engineer">
+                            <div class="team-member-icon">🔧</div>
+                            <div class="team-member-name">Engineer</div>
+                            <div class="team-member-skill">Repairs & Fortification</div>
+                        </div>
+                        
+                        <div class="team-member" data-member="hunter">
+                            <div class="team-member-icon">🏹</div>
+                            <div class="team-member-name">Hunter</div>
+                            <div class="team-member-skill">Tracking & Hunting</div>
+                        </div>
+                        
+                        <div class="team-member" data-member="scientist">
+                            <div class="team-member-icon">🧪</div>
+                            <div class="team-member-name">Scientist</div>
+                            <div class="team-member-skill">Research & Analysis</div>
+                        </div>
+                        
+                        <div class="team-member" data-member="mechanic">
+                            <div class="team-member-icon">🔩</div>
+                            <div class="team-member-name">Mechanic</div>
+                            <div class="team-member-skill">Vehicle Maintenance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calculate-btn" onclick="calculateSurvival()">
+                🧟 Calculate My Survival Chances
+            </button>
+
+            <!-- Results Panel -->
+            <div class="results-panel" id="resultsPanel">
+                <div class="survival-score">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="survivalScore">0%</span>
+                    </div>
+                    <h3 id="survivalRating" style="color: var(--color-text-primary); font-size: var(--text-2xl); margin: 0;">
+                        Calculating...
+                    </h3>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-icon">⏱️</div>
+                        <div class="result-value" id="survivalDays">0</div>
+                        <div class="result-label">Days Survived</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">🧟</div>
+                        <div class="result-value" id="zombiesKilled">0</div>
+                        <div class="result-label">Zombies Eliminated</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">👥</div>
+                        <div class="result-value" id="teamSize">0</div>
+                        <div class="result-label">Team Members</div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-icon">🏆</div>
+                        <div class="result-value" id="survivalRank">Rookie</div>
+                        <div class="result-label">Survivor Rank</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="share-results-btn" onclick="openShareComponent(event)">
+                        📤 Share Results
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Description Section -->
+    <section class="mission-control">
+        <h2 class="section-title-zombie">📖 About the Zombie Apocalypse Survival Calculator</h2>
+        <div>
+            <p>
+                The Zombie Apocalypse Survival Calculator is a comprehensive tool designed to assess your chances of surviving a hypothetical zombie outbreak. This calculator takes into account multiple critical factors that would determine your survival in an undead apocalypse scenario.
+            </p>
+            <p>
+                Our algorithm considers your physical fitness, survival skills, resourcefulness, team composition, and available supplies to generate a realistic survival probability. The calculator uses advanced modeling based on popular zombie fiction, survival psychology, and real-world disaster preparedness principles.
+            </p>
+            <p>
+                Whether you're a fan of zombie movies, preparing for emergencies, or just curious about your survival potential, this calculator provides an entertaining yet informative assessment of your apocalypse readiness. Use the results to identify areas for improvement in your survival preparedness!
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="mission-control">
+        <h2 class="section-title-zombie">❓ Frequently Asked Questions</h2>
+        <div>
+            <div style="margin-bottom: 2rem;">
+                <h3>Q: How accurate is the survival calculation?</h3>
+                <p>A: The calculator uses a sophisticated algorithm that weighs multiple survival factors, but it's designed for entertainment and educational purposes. While based on survival principles and zombie fiction tropes, it shouldn't be considered a real emergency preparedness assessment.</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3>Q: What factors affect my survival score the most?</h3>
+                <p>A: Physical fitness and survival skills have the highest impact, followed by your team composition and supply ratings. A well-balanced approach across all categories typically yields the best results.</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3>Q: Can I improve my survival chances?</h3>
+                <p>A: Absolutely! Focus on improving your physical fitness, learning survival skills, building a diverse team, and stockpiling essential supplies. The calculator will show improved results as you enhance these areas.</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3>Q: What's the maximum survival score possible?</h3>
+                <p>A: The maximum survival probability is 95%. Even in the best-case scenario with perfect stats, team, and supplies, there's always an element of unpredictability in a zombie apocalypse!</p>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <h3>Q: How does team selection work?</h3>
+                <p>A: You can select up to 3 team members, each with unique skills that provide different survival bonuses. A diverse team with complementary skills (medical, combat, technical) typically performs better than specialists in the same area.</p>
+            </div>
+
+            <div>
+                <h3>Q: What do the supply ratings mean?</h3>
+                <p>A: Supply ratings range from 1-5 stars: 1 star = minimal supplies, 2 stars = basic supplies, 3 stars = adequate supplies, 4 stars = well-stocked, 5 stars = fully prepared. Each category contributes to your overall survival probability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../../shared-components.js"></script>
+    <script>
+        // Global variables
+        let selectedTeam = [];
+        let selectedStats = {
+            fitness: null,
+            skills: null,
+            resourcefulness: null
+        };
+
+        // Team member data
+        const teamMembers = {
+            medic: { name: 'Field Medic', bonus: 15, skill: 'Healing & First Aid' },
+            soldier: { name: 'Ex-Military', bonus: 20, skill: 'Combat & Tactics' },
+            engineer: { name: 'Engineer', bonus: 12, skill: 'Repairs & Fortification' },
+            hunter: { name: 'Hunter', bonus: 18, skill: 'Tracking & Hunting' },
+            scientist: { name: 'Scientist', bonus: 10, skill: 'Research & Analysis' },
+            mechanic: { name: 'Mechanic', bonus: 14, skill: 'Vehicle Maintenance' }
+        };
+
+        // Initialize stat selection cards
+        function initializeStatCards() {
+            const statCards = document.querySelectorAll('.stat-option-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const statType = this.dataset.stat;
+                    const statValue = parseInt(this.dataset.value);
+                    
+                    // Remove selected class from other cards of the same stat type
+                    const sameStatCards = document.querySelectorAll(`[data-stat="${statType}"]`);
+                    sameStatCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedStats[statType] = statValue;
+                });
+            });
+        }
+
+        // Initialize team selection
+        function initializeTeamSelection() {
+            const teamMembers = document.querySelectorAll('.team-member');
+            
+            teamMembers.forEach(member => {
+                member.addEventListener('click', function() {
+                    const memberId = this.dataset.member;
+                    
+                    if (this.classList.contains('selected')) {
+                        // Deselect member
+                        this.classList.remove('selected');
+                        selectedTeam = selectedTeam.filter(id => id !== memberId);
+                    } else if (selectedTeam.length < 3) {
+                        // Select member (max 3)
+                        this.classList.add('selected');
+                        selectedTeam.push(memberId);
+                    }
+                });
+            });
+        }
+
+        // Calculate survival probability
+        function calculateSurvival() {
+            // Get stat values from selected cards
+            const fitness = selectedStats.fitness || 5;
+            const skills = selectedStats.skills || 5;
+            const resourcefulness = selectedStats.resourcefulness || 5;
+            
+            // Calculate base score from stats (60% of total)
+            const statsScore = ((fitness + skills + resourcefulness) / 30) * 60;
+            
+            // Calculate team bonus (40% of total)
+            let teamBonus = 0;
+            selectedTeam.forEach(memberId => {
+                teamBonus += teamMembers[memberId].bonus;
+            });
+            const teamScore = Math.min(teamBonus, 40); // Cap at 40%
+            
+            // Calculate final survival probability
+            let survivalProbability = Math.round(statsScore + teamScore);
+            survivalProbability = Math.min(survivalProbability, 95); // Cap at 95%
+            
+            // Calculate additional metrics
+            const survivalDays = Math.round(survivalProbability * 3.65); // Rough days calculation
+            const zombiesKilled = Math.round((fitness * skills * 2) + (teamScore * 5));
+            const survivalRank = getSurvivalRank(survivalProbability);
+            
+            // Display results
+            displayResults(survivalProbability, survivalDays, zombiesKilled, selectedTeam.length, survivalRank);
+        }
+
+        // Get survival rank based on probability
+        function getSurvivalRank(probability) {
+            if (probability >= 80) return 'Apocalypse Legend';
+            if (probability >= 70) return 'Zombie Slayer';
+            if (probability >= 60) return 'Survivor Elite';
+            if (probability >= 50) return 'Seasoned Survivor';
+            if (probability >= 40) return 'Survivor';
+            if (probability >= 30) return 'Struggling Survivor';
+            if (probability >= 20) return 'Lucky to be Alive';
+            return 'Zombie Bait';
+        }
+
+        // Display results
+        function displayResults(probability, days, zombies, teamSize, rank) {
+            const resultsPanel = document.getElementById('resultsPanel');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const survivalScore = document.getElementById('survivalScore');
+            const survivalRating = document.getElementById('survivalRating');
+            
+            // Update score circle
+            survivalScore.textContent = probability + '%';
+            survivalRating.textContent = getSurvivalMessage(probability);
+            
+            // Update score circle color
+            scoreCircle.className = 'score-circle';
+            if (probability >= 70) {
+                scoreCircle.classList.add('score-excellent');
+            } else if (probability >= 40) {
+                scoreCircle.classList.add('score-good');
+            } else {
+                scoreCircle.classList.add('score-poor');
+            }
+            
+            // Update result cards
+            document.getElementById('survivalDays').textContent = days;
+            document.getElementById('zombiesKilled').textContent = zombies;
+            document.getElementById('teamSize').textContent = teamSize;
+            document.getElementById('survivalRank').textContent = rank;
+            
+            // Show results panel
+            resultsPanel.style.display = 'block';
+            resultsPanel.scrollIntoView({ behavior: 'smooth' });
+            
+            // Add share button after results are displayed
+            setTimeout(() => {
+                addShareButton();
+            }, 500);
+        }
+
+        // Get survival message
+        function getSurvivalMessage(probability) {
+            if (probability >= 80) return 'Apocalypse Legend! 🏆';
+            if (probability >= 70) return 'Excellent Survivor! 🌟';
+            if (probability >= 60) return 'Strong Survivor! 💪';
+            if (probability >= 50) return 'Good Chances! 👍';
+            if (probability >= 40) return 'Fighting Chance! ⚔️';
+            if (probability >= 30) return 'Struggling... 😰';
+            if (probability >= 20) return 'Barely Hanging On! 😱';
+            return 'Zombie Food! 🧟‍♂️';
+        }
+
+        // Share functionality
+        function openShareComponent(event) {
+            event.stopPropagation();
+            event.preventDefault();
+            
+            // Get current results
+            const survivalScore = document.getElementById('survivalScore').textContent;
+            const survivalRank = document.getElementById('survivalRank').textContent;
+            const survivalDays = document.getElementById('survivalDays').textContent;
+            const zombiesKilled = document.getElementById('zombiesKilled').textContent;
+            
+            // Create custom survival card image
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = 800;
+            canvas.height = 600;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#0a0a0a');
+            gradient.addColorStop(0.5, '#1a0a0a');
+            gradient.addColorStop(1, '#2a0a0a');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add blood splatter effect
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.3)';
+            for (let i = 0; i < 20; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 15 + 5;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            // Add title
+            ctx.fillStyle = '#dc2626';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🧟 ZOMBIE SURVIVAL REPORT', canvas.width / 2, 80);
+            
+            // Add main score
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 72px Arial';
+            ctx.fillText(survivalScore, canvas.width / 2, 180);
+            
+            // Add rank
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 32px Arial';
+            ctx.fillText(survivalRank, canvas.width / 2, 230);
+            
+            // Add stats boxes
+            const stats = [
+                { label: 'Days Survived', value: survivalDays, icon: '⏱️' },
+                { label: 'Zombies Eliminated', value: zombiesKilled, icon: '🧟' }
+            ];
+            
+            const boxWidth = 300;
+            const boxHeight = 120;
+            const startX = (canvas.width - (stats.length * boxWidth + (stats.length - 1) * 50)) / 2;
+            
+            stats.forEach((stat, index) => {
+                const x = startX + index * (boxWidth + 50);
+                const y = 300;
+                
+                // Draw box
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                ctx.fillRect(x, y, boxWidth, boxHeight);
+                
+                // Draw border
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, boxWidth, boxHeight);
+                
+                // Add icon and value
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 36px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(stat.icon + ' ' + stat.value, x + boxWidth / 2, y + 50);
+                
+                // Add label
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '18px Arial';
+                ctx.fillText(stat.label, x + boxWidth / 2, y + 85);
+            });
+            
+            // Add branding
+            ctx.fillStyle = '#64748b';
+            ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Generated by Docket One - Zombie Survival Calculator', canvas.width / 2, 550);
+            
+            // Convert to image and show share modal
+            const imageDataUrl = canvas.toDataURL('image/png');
+            showShareModal(imageDataUrl);
+        }
+
+        // Show share modal (simplified version)
+        function showShareModal(imageDataUrl) {
+            // Create modal
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                backdrop-filter: blur(10px);
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #1e293b;
+                border: 2px solid #dc2626;
+                border-radius: 16px;
+                padding: 2rem;
+                max-width: 90%;
+                max-height: 90%;
+                overflow: auto;
+                text-align: center;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="color: #dc2626; margin-bottom: 1rem;">Share Your Survival Results</h3>
+                <img src="${imageDataUrl}" style="max-width: 100%; border-radius: 8px; margin-bottom: 1rem;" alt="Survival Results">
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button onclick="downloadImage('${imageDataUrl}')" style="background: #16a34a; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                        📥 Download Image
+                    </button>
+                    <button onclick="copyToClipboard('${imageDataUrl}')" style="background: #3b82f6; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                        📋 Copy Image
+                    </button>
+                    <button onclick="closeShareModal()" style="background: #64748b; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                        ✖️ Close
+                    </button>
+                </div>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            // Close on backdrop click
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeShareModal();
+                }
+            });
+            
+            // Store reference for closing
+            window.currentShareModal = modal;
+        }
+
+        // Download image
+        function downloadImage(dataUrl) {
+            const link = document.createElement('a');
+            link.download = 'zombie-survival-results.png';
+            link.href = dataUrl;
+            link.click();
+        }
+
+        // Copy to clipboard
+        async function copyToClipboard(dataUrl) {
+            try {
+                const response = await fetch(dataUrl);
+                const blob = await response.blob();
+                await navigator.clipboard.write([
+                    new ClipboardItem({ 'image/png': blob })
+                ]);
+                alert('Image copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy image: ', err);
+                alert('Failed to copy image. Please try downloading instead.');
+            }
+        }
+
+        // Premium Share Component Functions
+        function openShareComponent() {
+            const shareComponent = document.getElementById('shareComponent');
+            
+            // Populate results data in the share modal
+            const survivalScore = document.getElementById('survivalScore').textContent;
+            const survivalRank = document.getElementById('survivalRank').textContent;
+            const survivalDays = document.getElementById('survivalDays').textContent;
+            const zombiesKilled = document.getElementById('zombiesKilled').textContent;
+            
+            // Update share modal with current results
+            document.getElementById('shareSurvivalScore').textContent = survivalScore;
+            document.getElementById('shareSurvivalRank').textContent = survivalRank;
+            document.getElementById('shareSurvivalDays').textContent = survivalDays + ' days';
+            document.getElementById('shareZombiesKilled').textContent = zombiesKilled;
+            
+            shareComponent.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeShareComponent() {
+            const shareComponent = document.getElementById('shareComponent');
+            shareComponent.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function shareToTwitter() {
+            const survivalScore = document.getElementById('shareSurvivalScore').textContent;
+            const survivalRank = document.getElementById('shareSurvivalRank').textContent;
+            const text = encodeURIComponent(`🧟‍♂️ I scored ${survivalScore} on the Zombie Apocalypse Survival Calculator! My survival rank: ${survivalRank}. Think you can do better?`);
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareToLinkedIn() {
+            const survivalScore = document.getElementById('shareSurvivalScore').textContent;
+            const survivalRank = document.getElementById('shareSurvivalRank').textContent;
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent("Zombie Apocalypse Survival Calculator Results");
+            const summary = encodeURIComponent(`I scored ${survivalScore} with a ${survivalRank} survival rank! Test your zombie apocalypse survival chances.`);
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+        }
+
+        function shareToReddit() {
+            const survivalScore = document.getElementById('shareSurvivalScore').textContent;
+            const survivalRank = document.getElementById('shareSurvivalRank').textContent;
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(`🧟‍♂️ Scored ${survivalScore} (${survivalRank}) on the Zombie Apocalypse Survival Calculator!`);
+            window.open(`https://www.reddit.com/submit?url=${url}&title=${title}`, '_blank');
+        }
+
+        function shareViaEmail() {
+            const survivalScore = document.getElementById('shareSurvivalScore').textContent;
+            const survivalRank = document.getElementById('shareSurvivalRank').textContent;
+            const survivalDays = document.getElementById('shareSurvivalDays').textContent;
+            const zombiesKilled = document.getElementById('shareZombiesKilled').textContent;
+            
+            const subject = encodeURIComponent("Check out my zombie apocalypse survival results!");
+            const body = encodeURIComponent(`I just tested my survival chances in a zombie apocalypse! 🧟‍♂️
+
+My Results:
+• Survival Score: ${survivalScore}
+• Survival Rank: ${survivalRank}  
+• Estimated Survival: ${survivalDays}
+• Zombies Defeated: ${zombiesKilled}
+
+Think you can do better? Try it yourself: ${window.location.href}`);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        // Add share button to results section
+        function addShareButton() {
+            const resultsSection = document.querySelector('.results-section');
+            if (resultsSection && !document.querySelector('.share-results-btn')) {
+                const shareButton = document.createElement('button');
+                shareButton.className = 'share-results-btn';
+                shareButton.innerHTML = '📤 Share Results';
+                shareButton.onclick = openShareComponent;
+                shareButton.style.cssText = `
+                    background: linear-gradient(135deg, var(--color-primary) 0%, #dc2626 100%);
+                    border: none;
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 10px;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    margin-top: 20px;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+                `;
+                
+                // Add hover effect
+                shareButton.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 8px 25px rgba(239, 68, 68, 0.4)';
+                });
+                
+                shareButton.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 4px 15px rgba(239, 68, 68, 0.3)';
+                });
+                
+                resultsSection.appendChild(shareButton);
+            }
+        }
+
+        // Close share modal
+        function closeShareModal() {
+            if (window.currentShareModal) {
+                document.body.removeChild(window.currentShareModal);
+                window.currentShareModal = null;
+            }
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeStatCards();
+            initializeTeamSelection();
+        });
+    </script>
+
+    <!-- Premium Share Component -->
+    <div id="shareComponent" class="share-overlay" style="display: none;">
+        <div class="share-container">
+            <div class="share-header">
+                <h3>🧟‍♂️ Share Your Survival Results</h3>
+                <button class="close-btn" onclick="closeShareComponent()">×</button>
+            </div>
+            
+            <div class="share-content">
+                <div class="results-summary">
+                    <h4>📊 Your Zombie Apocalypse Results</h4>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="summary-icon">🎯</div>
+                            <div class="summary-details">
+                                <div class="summary-label">Survival Probability</div>
+                                <div class="summary-value" id="shareSurvivalScore">--</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-icon">🏆</div>
+                            <div class="summary-details">
+                                <div class="summary-label">Survival Rank</div>
+                                <div class="summary-value" id="shareSurvivalRank">--</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-icon">📅</div>
+                            <div class="summary-details">
+                                <div class="summary-label">Estimated Days</div>
+                                <div class="summary-value" id="shareSurvivalDays">--</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-icon">🧟‍♂️</div>
+                            <div class="summary-details">
+                                <div class="summary-label">Zombies Defeated</div>
+                                <div class="summary-value" id="shareZombiesKilled">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="share-options">
+                    <h4>🚀 Share Your Survival Score</h4>
+                    <div class="share-buttons">
+                        <button class="share-btn twitter" onclick="shareToTwitter()">
+                            <span class="share-icon">🐦</span>
+                            <span>Twitter</span>
+                        </button>
+                        <button class="share-btn facebook" onclick="shareToFacebook()">
+                            <span class="share-icon">📘</span>
+                            <span>Facebook</span>
+                        </button>
+                        <button class="share-btn linkedin" onclick="shareToLinkedIn()">
+                            <span class="share-icon">💼</span>
+                            <span>LinkedIn</span>
+                        </button>
+                        <button class="share-btn reddit" onclick="shareToReddit()">
+                            <span class="share-icon">🤖</span>
+                            <span>Reddit</span>
+                        </button>
+                        <button class="share-btn email" onclick="shareViaEmail()">
+                            <span class="share-icon">📧</span>
+                            <span>Email</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- html2canvas library for screenshot functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>

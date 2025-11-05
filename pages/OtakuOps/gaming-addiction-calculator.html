@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaming Addiction Calculator | Otaku Ops</title>
+    <meta name="description" content="Analyze your gaming habits and calculate time and money invested across your favorite games." />
+    <link rel="stylesheet" href="/styles/OtakuOps/gaming-addiction-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/otakuops.html">Otaku Ops</a></li>
+            <li aria-current="page">Gaming Addiction Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Gaming Addiction Calculator</h1>
+            <p>Quantify your gaming time and spending to get insights into your habits.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Gaming Addiction Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Hours per week</label>
+                        <input type="number" placeholder="e.g., 20" />
+                        <label>Average monthly spend ($)</label>
+                        <input type="number" placeholder="e.g., 40" />
+                        <label>Years of gaming</label>
+                        <input type="number" placeholder="e.g., 5" />
+                        <button class="btn-primary">Analyze</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Insights</h2>
+                        <p>Total hours: <strong>—</strong></p>
+                        <p>Total spend: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Understand the scale of your gaming habits in time and money. This tool provides a baseline view to help you make lifestyle adjustments if needed.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Is this a medical assessment?</summary>
+                <p>No, this is a lifestyle tool. For medical advice, consult a professional.</p>
+            </details>
+            <details>
+                <summary>Does it include microtransactions?</summary>
+                <p>Yes, add them to average monthly spend.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car vs. Uber Cost Calculator | Big Kid Math</title>
+    <meta name="description" content="Compare the true cost of owning a car against ride-sharing expenses to make smarter transportation decisions." />
+    <link rel="stylesheet" href="/styles/BigKidMath/car-vs-uber-cost-calculator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/bigkidmath.html">Big Kid Math</a></li>
+            <li aria-current="page">Car vs. Uber Cost Calculator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Car vs. Uber Cost Calculator</h1>
+            <p>Compare monthly and annual costs to choose the most economical option.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Car vs. Uber Cost Calculator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Monthly car cost ($)</label>
+                        <input type="number" placeholder="e.g., 650" />
+                        <label>Monthly Uber spend ($)</label>
+                        <input type="number" placeholder="e.g., 420" />
+                        <label>Commute days per month</label>
+                        <input type="number" placeholder="e.g., 22" />
+                        <button class="btn-primary">Compare</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Comparison</h2>
+                        <p>Annual car cost: <strong>—</strong></p>
+                        <p>Annual Uber spend: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Includes typical insurance, depreciation, and maintenance figures. Adjust values for your situation to get accurate insights.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Are parking costs included?</summary>
+                <p>Add recurring parking fees to the monthly car cost input.</p>
+            </details>
+            <details>
+                <summary>What about surge pricing?</summary>
+                <p>Account for surge by increasing the monthly Uber estimate.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>

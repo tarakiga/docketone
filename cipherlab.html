@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Lab - Cryptography & Security Tools | Docket One</title>
+    <link rel="stylesheet" href="category-template.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🔐</span>
+                    <span class="badge-text">Cryptography & Security</span>
+                </div>
+                <h1 class="hero-title">Cipher Lab</h1>
+                <p class="hero-description">Decode the secrets of cryptography with our cipher and security tools. From ancient codes to modern password analysis.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">7+</div>
+                        <div class="stat-label">Calculators</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToCalculators()">
+                        <span class="btn-icon">🚀</span>
+                        Explore Tools
+                    </button>
+                    <button class="btn btn-secondary">
+                        <span class="btn-icon">📱</span>
+                        Quick Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Calculator</h2>
+                <p class="section-subtitle">Try our most popular calculator in this category</p>
+            </div>
+            <div class="featured-calculator">
+                <div class="featured-content">
+                    <div class="featured-icon">👑</div>
+                    <h3 class="featured-title">Caesar Cipher Calculator</h3>
+                    <p class="featured-description">Encrypt and decrypt messages using Julius Caesar's legendary cipher! Learn the foundations of cryptography with this 2000-year-old secret code. Perfect for beginners and history enthusiasts.</p>
+                    <div class="featured-tags">
+                        <span class="tag">Classical</span>
+                        <span class="tag">Beginner</span>
+                        <span class="tag">Historical</span>
+                    </div>
+                    <button class="btn btn-featured">
+                        <span class="btn-icon">🎯</span>
+                        <a href="/pages/CipherLab/caesar-cipher-calculator.html" class="btn-link">Encode Messages</a>
+                    </button>
+                </div>
+                <div class="featured-preview">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-input">
+                                <div class="input-label">Plain Text</div>
+                                <div class="input-field">HELLO WORLD</div>
+                            </div>
+                            <div class="mockup-result">
+                                <div class="result-label">Encrypted (Shift 3)</div>
+                                <div class="result-value">KHOOR ZRUOG</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Grid -->
+    <section id="calculators" class="calculators-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Cipher Lab Tools</h2>
+                <p class="section-subtitle">Choose from our comprehensive collection of cryptography and security calculators</p>
+            </div>
+            <div class="calculators-grid">
+                
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">👑</div>
+                        <div class="card-badge">Popular</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Caesar Cipher Calculator</h3>
+                        <p class="card-description">Encrypt and decrypt messages using Julius Caesar's legendary cipher! Learn the foundations of cryptography with this 2000-year-old secret code.</p>
+                        <div class="card-tags">
+                            <span class="tag">Classical</span>
+                            <span class="tag">Beginner</span>
+                            <span class="tag">Historical</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/CipherLab/caesar-cipher-calculator.html">
+                            <span class="btn-text">Encode Messages</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔮</div>
+                        <div class="card-badge">Visual</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Pigpen Cipher Visual Encoder</h3>
+                        <p class="card-description">Transform your messages into mystical symbols! Create Instagram-worthy visual ciphers with this ancient Masonic code.</p>
+                        <div class="card-tags">
+                            <span class="tag">Visual</span>
+                            <span class="tag">Instagram</span>
+                            <span class="tag">Artistic</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Create Symbols</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">📡</div>
+                        <div class="card-badge">Communication</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Morse Code Translator</h3>
+                        <p class="card-description">Encode and decode Morse code messages with our comprehensive translator. Perfect for amateur radio and emergency communications.</p>
+                        <div class="card-tags">
+                            <span class="tag">Communication</span>
+                            <span class="tag">Encoding</span>
+                            <span class="tag">Historical</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/CipherLab/morse-code-translator.html">
+                            <span class="btn-text">Translate Morse</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🗿</div>
+                        <div class="card-badge">Ancient</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Ogham Translator</h3>
+                        <p class="card-description">Explore the ancient Celtic alphabet with our Ogham translator. Convert modern text to and from this fascinating Irish script.</p>
+                        <div class="card-tags">
+                            <span class="tag">Ancient</span>
+                            <span class="tag">Celtic</span>
+                            <span class="tag">Historical</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Translate Ogham</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔒</div>
+                        <div class="card-badge">Security</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Password Strength Analyzer</h3>
+                        <p class="card-description">Evaluate your password security with our comprehensive strength analyzer. Get detailed feedback and suggestions to create unbreakable passwords.</p>
+                        <div class="card-tags">
+                            <span class="tag">Security</span>
+                            <span class="tag">Analysis</span>
+                            <span class="tag">Privacy</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-card" href="/pages/CipherLab/password-strength-analyzer.html">
+                            <span class="btn-text">Analyze Password</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">📻</div>
+                        <div class="card-badge">Audio</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">NATO Phonetic Alphabet Converter</h3>
+                        <p class="card-description">Master crystal-clear radio communications! Convert any text to NATO phonetic alphabet with audio pronunciation.</p>
+                        <div class="card-tags">
+                            <span class="tag">Aviation</span>
+                            <span class="tag">Audio</span>
+                            <span class="tag">Military</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Radio Communications</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">✒️</div>
+                        <div class="card-badge">Modern</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Shavian Alphabet Translator</h3>
+                        <p class="card-description">Translate English text to the Shavian alphabet, a unique script created for the English language. Explore a modern take on phonetics.</p>
+                        <div class="card-tags">
+                            <span class="tag">Phonetic</span>
+                            <span class="tag">Educational</span>
+                            <span class="tag">Modern</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Explore Shavian</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--#include file="footer-template.html" -->
+
+    <script src="category-template.js"></script>
+    <script>
+        function scrollToCalculators() {
+            document.getElementById('calculators').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>

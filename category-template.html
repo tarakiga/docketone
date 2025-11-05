@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{CATEGORY_NAME}} - Premium Calculators | Docket One</title>
+    <link rel="stylesheet" href="category-template.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">{{CATEGORY_EMOJI}}</span>
+                    <span class="badge-text">{{CATEGORY_BADGE}}</span>
+                </div>
+                <h1 class="hero-title">{{CATEGORY_TITLE}}</h1>
+                <p class="hero-description">{{CATEGORY_DESCRIPTION}}</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">{{CALCULATOR_COUNT}}+</div>
+                        <div class="stat-label">Calculators</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{CATEGORY_RATING}}</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToCalculators()">
+                        <span class="btn-icon">🚀</span>
+                        Explore Calculators
+                    </button>
+                    <button class="btn btn-secondary">
+                        <span class="btn-icon">📱</span>
+                        Quick Access
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="floating-card card-1">
+                        <div class="card-icon">📊</div>
+                        <div class="card-text">Smart Analytics</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-text">Instant Results</div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-text">Precise Calculations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-text">Discover Amazing Calculators</div>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="featured-header">
+                <h2 class="section-title">Featured Calculator</h2>
+                <p class="section-subtitle">Try our most popular calculator in this category</p>
+            </div>
+            <div class="featured-calculator">
+                <div class="featured-content">
+                    <div class="featured-icon">{{FEATURED_EMOJI}}</div>
+                    <h3 class="featured-title">{{FEATURED_TITLE}}</h3>
+                    <p class="featured-description">{{FEATURED_DESCRIPTION}}</p>
+                    <div class="featured-tags">
+                        <span class="tag">Popular</span>
+                        <span class="tag">Accurate</span>
+                        <span class="tag">Fast</span>
+                    </div>
+                    <button class="btn btn-featured">
+                        <span class="btn-icon">🎯</span>
+                        Try Now
+                    </button>
+                </div>
+                <div class="featured-preview">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-input">
+                                <div class="input-label">Input Value</div>
+                                <div class="input-field">{{SAMPLE_INPUT}}</div>
+                            </div>
+                            <div class="mockup-result">
+                                <div class="result-label">Result</div>
+                                <div class="result-value">{{SAMPLE_OUTPUT}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Grid -->
+    <section id="calculators" class="calculators-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All {{CATEGORY_NAME}} Calculators</h2>
+                <p class="section-subtitle">Choose from our comprehensive collection of specialized calculators</p>
+            </div>
+            <div class="calculators-grid">
+                <!-- Calculator cards will be dynamically inserted here -->
+                <!-- Template for calculator card: -->
+                <div class="calculator-card">
+                    <div class="card-header">
+                        <div class="card-icon">{{CALC_EMOJI}}</div>
+                        <div class="card-badge">New</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">{{CALC_TITLE}}</h3>
+                        <p class="card-description">{{CALC_DESCRIPTION}}</p>
+                        <div class="card-tags">
+                            <span class="tag">{{TAG_1}}</span>
+                            <span class="tag">{{TAG_2}}</span>
+                            <span class="tag">{{TAG_3}}</span>
+                            <span class="tag">{{TAG_4}}</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-card">
+                            <span class="btn-text">Calculate Now</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose-section">
+        <div class="container">
+            <div class="why-choose-content">
+                <div class="why-choose-text">
+                    <h2 class="section-title">Why Choose Our {{CATEGORY_NAME}} Calculators?</h2>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-content">
+                                <h3>Precision & Accuracy</h3>
+                                <p>Our calculators use advanced algorithms to ensure the most accurate results for your calculations.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <div class="feature-content">
+                                <h3>Lightning Fast</h3>
+                                <p>Get instant results without any delays. Our optimized calculators work at the speed of thought.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-content">
+                                <h3>Mobile Optimized</h3>
+                                <p>Perfect experience across all devices. Calculate on the go with our responsive design.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <div class="feature-content">
+                                <h3>Privacy First</h3>
+                                <p>Your data stays private. All calculations are performed locally in your browser.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-choose-visual">
+                    <div class="visual-grid">
+                        <div class="visual-item item-1">
+                            <div class="visual-icon">📊</div>
+                            <div class="visual-text">Advanced Analytics</div>
+                        </div>
+                        <div class="visual-item item-2">
+                            <div class="visual-icon">🎨</div>
+                            <div class="visual-text">Beautiful Design</div>
+                        </div>
+                        <div class="visual-item item-3">
+                            <div class="visual-icon">🚀</div>
+                            <div class="visual-text">High Performance</div>
+                        </div>
+                        <div class="visual-item item-4">
+                            <div class="visual-icon">💡</div>
+                            <div class="visual-text">Smart Features</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Start Calculating?</h2>
+                <p class="cta-description">Join thousands of users who trust our calculators for their daily calculations</p>
+                <div class="cta-actions">
+                    <button class="btn btn-cta-primary">
+                        <span class="btn-icon">🚀</span>
+                        Get Started Now
+                    </button>
+                    <button class="btn btn-cta-secondary">
+                        <span class="btn-icon">📋</span>
+                        View All Categories
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--#include file="footer-template.html" -->
+
+    <script src="shared-components.js"></script>
+    <script src="category-template.js"></script>
+</body>
+</html>

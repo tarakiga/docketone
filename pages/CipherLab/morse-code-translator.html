@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morse Code Translator | Cipher Lab</title>
+    <meta name="description" content="Encode and decode messages in Morse code. Perfect for amateur radio and emergency communications." />
+    <link rel="stylesheet" href="/styles/CipherLab/morse-code-translator.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!--#include file="header-template.html" -->
+
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/cipherlab.html">Cipher Lab</a></li>
+            <li aria-current="page">Morse Code Translator</li>
+        </ol>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Morse Code Translator</h1>
+            <p>Convert text to dots and dashes and back to plain text.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="calculator" role="region" aria-label="Morse Code Translator" class="calculator">
+            <div class="calc-container">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <label>Plain text</label>
+                        <input type="text" placeholder="SOS" />
+                        <button class="btn-primary">Translate to Morse</button>
+                        <label>Morse code</label>
+                        <input type="text" placeholder="... --- ..." />
+                        <button class="btn-primary">Translate to Text</button>
+                    </div>
+                    <div class="calc-results">
+                        <h2>Result</h2>
+                        <p>Output: <strong>—</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-description">
+            <h2>About This Calculator</h2>
+            <p>Supports letters, digits, and common prosigns; perfect for learning and practice.</p>
+        </section>
+
+        <section class="faq">
+            <h2>FAQ</h2>
+            <details>
+                <summary>Does it play audio?</summary>
+                <p>Future versions may include tone playback; currently text-only.</p>
+            </details>
+            <details>
+                <summary>What character set is supported?</summary>
+                <p>International Morse for A–Z, 0–9, and a selection of punctuation.</p>
+            </details>
+        </section>
+    </main>
+
+    <!--#include file="footer-template.html" -->
+    <script src="/shared-components.js"></script>
+</body>
+</html>
